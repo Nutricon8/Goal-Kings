@@ -42,53 +42,25 @@ class _AlternativePlansState extends State<AlternativePlans> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              "Watch Three Ads To Join VIP",
+              "Watch 3 Ads To Join VIP",
               style: TextStyle(fontSize: 14, fontWeight: FontWeight.w400),
             ),
             SizedBox(height: 12),
             CustomOutlinedButton(
               text: "Unlock With Free Ads",
               onPressed: () async {
-                if (adsWatched >= 3) {
-                  final now = DateTime.now().toUtc();
-                  late DateTime endDate = now.add(const Duration(days: 1));
-                  await UserDataService()
-                      .updateUserField(currentUser?.email, "subscription", {
-                        'plan': "Daily",
-                        'startDate': now.toIso8601String(),
-                        'endDate': endDate.toIso8601String(),
-                      })
-                      .then((_) async {
-                        await UserDataService().updateUserField(
-                          currentUser?.email,
-                          "isPremium",
-                          true,
-                        );
-                      });
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text("You Are Upgraded Successfully!"),
-                      duration: Duration(seconds: 2),
-                      behavior: SnackBarBehavior.floating,
-                    ),
-                  );
-                  setState(() {
-                    adsWatched = 0;
-                  });
+                rewardedAdHelper.showAd(
+                  context: context,
+                  onRewardEarned: () async {
+                    setState(() {
+                      adsWatched += 1;
+                    });
 
-                  // Wait for 2 seconds before navigating back
-                  await Future.delayed(Duration(seconds: 2));
-                  Navigator.pop(context);
-                } else {
-                  rewardedAdHelper.showAd(
-                    context: context,
-                    onRewardEarned: () async {
-                      setState(() {
-                        adsWatched += 1;
-                      });
-                    },
-                  );
-                }
+                    if (adsWatched >= 3) {
+                      await upgradeToVIP();
+                    }
+                  },
+                );
               },
             ),
             SizedBox(height: 12),
@@ -143,5 +115,34 @@ class _AlternativePlansState extends State<AlternativePlans> {
         ),
       ),
     );
+  }
+
+  Future<void> upgradeToVIP() async {
+    final now = DateTime.now().toUtc();
+    final endDate = now.add(const Duration(days: 1));
+    await UserDataService()
+        .updateUserField(currentUser?.email, "subscription", {
+          'plan': "Daily",
+          'startDate': now.toIso8601String(),
+          'endDate': endDate.toIso8601String(),
+        })
+        .then((_) async {
+          await UserDataService().updateUserField(
+            currentUser?.email,
+            "isPremium",
+            true,
+          );
+        });
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text("You Are Upgraded Successfully!"),
+        duration: Duration(seconds: 2),
+        behavior: SnackBarBehavior.floating,
+      ),
+    );
+
+    await Future.delayed(Duration(seconds: 3));
+    Navigator.pop(context);
   }
 }

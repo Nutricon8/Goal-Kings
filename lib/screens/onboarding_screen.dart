@@ -53,7 +53,7 @@ class OnboardingScreenState extends State<OnboardingScreen> {
               spacing: 16,
               children: const [
                 Text(
-                  'Welcome to GoalGenius',
+                  'Welcome to Goal Genius',
                   style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700),
                   textAlign: TextAlign.center,
                 ),

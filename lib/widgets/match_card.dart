@@ -93,12 +93,6 @@ class MatchCard extends StatelessWidget {
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              /*CustomImage(
-                              imageString:
-                                  "https://cdn.pixabay.com/photo/2013/07/13/10/51/football-157930_1280.png",
-                              height: 12,
-                              width: 12,
-                            ),*/
                               Flexible(
                                 child: Text(
                                   tip.home,
@@ -128,12 +122,6 @@ class MatchCard extends StatelessWidget {
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              /*CustomImage(
-                              imageString:
-                                  "https://cdn.pixabay.com/photo/2013/07/13/10/51/football-157930_1280.png",
-                              height: 12,
-                              width: 12,
-                            ),*/
                               Flexible(
                                 child: Text(
                                   tip.away,

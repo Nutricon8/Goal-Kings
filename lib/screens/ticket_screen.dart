@@ -4,7 +4,6 @@ import 'package:goalgenius/ads/rewarded.dart';
 import 'package:goalgenius/models/tip.dart';
 import 'package:goalgenius/utils/navigation_util.dart';
 import 'package:goalgenius/widgets/custom_filled_button.dart';
-import 'package:goalgenius/widgets/custom_image.dart';
 import 'package:goalgenius/widgets/custom_outlined_button.dart';
 import 'package:goalgenius/widgets/faded_divider.dart';
 import 'package:goalgenius/widgets/match_card.dart';

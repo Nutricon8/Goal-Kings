@@ -31,12 +31,12 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
         children: [
           Text(
             formattedDate,
-            style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
           ),
-          SizedBox(height: 4),
+          SizedBox(height: 8),
           Text(
             tip.time,
-            style: TextStyle(fontSize: 10, fontWeight: FontWeight.w400),
+            style: TextStyle(fontSize: 14, fontWeight: FontWeight.w400),
           ),
         ],
       ),
@@ -55,7 +55,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
         ),
       ],
       bottom: PreferredSize(
-        preferredSize: const Size.fromHeight(100.0),
+        preferredSize: const Size.fromHeight(150.0),
         child: Column(
           children: [
             Container(
@@ -74,17 +74,17 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                         height: 40,
                         width: 40,
                       ),
-                      SizedBox(height: 4),
+                      SizedBox(height: 8),
                       Text(
                         tip.home,
                         style: TextStyle(
-                          fontSize: 12,
+                          fontSize: 14,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
                     ],
                   ),
-                  SizedBox(width: 4.0),
+                  SizedBox(width: 8.0),
                   Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.center,
@@ -176,11 +176,11 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                         height: 40,
                         width: 40,
                       ),
-                      SizedBox(height: 4),
+                      SizedBox(height: 8),
                       Text(
                         tip.away,
                         style: TextStyle(
-                          fontSize: 12,
+                          fontSize: 14,
                           fontWeight: FontWeight.w600,
                         ),
                       ),

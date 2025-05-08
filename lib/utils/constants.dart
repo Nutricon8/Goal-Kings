@@ -1,7 +1,7 @@
-const String appOpenId = 'ca-app-pub-3940256099942544/9257395921';
-const String bannerId = 'ca-app-pub-3940256099942544/9214589741';
-const String interstitialId = 'ca-app-pub-3940256099942544/1033173712';
-const String rewardedId = 'ca-app-pub-3940256099942544/5224354917';
+const String appOpenId = 'ca-app-pub-9576945242972545/9723276886';
+const String bannerId = 'ca-app-pub-9576945242972545/7387089282';
+const String interstitialId = 'ca-app-pub-9576945242972545/1102550836';
+const String rewardedId = 'ca-app-pub-9576945242972545/1218100903';
 const String oneSignalAppID = '0441dbb5-de09-4b9a-9104-27011efb22e1';
 
 const String consumerKey = "nbZBtDnSEt9X+l0cHNDFren+7dTQIJXl";
