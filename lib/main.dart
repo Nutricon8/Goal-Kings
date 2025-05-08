@@ -1,12 +1,10 @@
-import 'dart:async';
-
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:goalgenius/firebase_options.dart';
 import 'package:goalgenius/screens/bottom_nav.dart';
 import 'package:goalgenius/screens/onboarding_screen.dart';
-import 'package:goalgenius/screens/payment_page.dart';
+import 'package:goalgenius/screens/plans_screen.dart';
 import 'package:goalgenius/screens/sign_in_screen.dart';
 import 'package:goalgenius/screens/sign_up_screen.dart';
 import 'package:goalgenius/utils/colors.dart';
@@ -16,7 +14,6 @@ import 'package:goalgenius/utils/user_data_service.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:onesignal_flutter/onesignal_flutter.dart';
 import 'package:provider/provider.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 const String taskKey = "fetch_shared_prefs_task";
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
@@ -47,10 +44,7 @@ void main() async {
   }
 
   runApp(
-    ChangeNotifierProvider(
-      create: (_) => ThemeProvider(),
-      child: AppInitializer(),
-    ),
+    ChangeNotifierProvider(create: (_) => ThemeProvider(), child: MyApp()),
   );
 
   // Enable verbose logging for debugging (remove in production)
@@ -63,11 +57,10 @@ void main() async {
 }
 
 class MyApp extends StatefulWidget {
-  final bool isFirstLaunch;
   static final GlobalKey<NavigatorState> navigatorKey =
       GlobalKey<NavigatorState>();
 
-  const MyApp({super.key, required this.isFirstLaunch});
+  const MyApp({super.key});
   @override
   MyAppState createState() => MyAppState();
 }
@@ -424,8 +417,7 @@ class MyAppState extends State<MyApp> with WidgetsBindingObserver {
         ),
       ),
 
-      initialRoute:
-          widget.isFirstLaunch ? '/main' : '/main', // Dynamic initial route
+      initialRoute: '/',
 
       onGenerateRoute: (settings) {
         Widget page;
@@ -441,42 +433,19 @@ class MyAppState extends State<MyApp> with WidgetsBindingObserver {
             page = SignUpScreen();
             break;
           case '/main':
-            page = BottomNavScreen();
+            page = BottomNavScreen(isPremium: UserDataService().isPremium);
             break;
           case '/plans':
-            page = PaymentPage();
+            page = PlansScreen();
+            break;
+          case '/alternative-plans':
+            page = PlansScreen();
             break;
           default:
             page = OnboardingScreen();
         }
 
         return MaterialPageRoute(builder: (context) => page);
-      },
-    );
-  }
-}
-
-class AppInitializer extends StatelessWidget {
-  const AppInitializer({super.key});
-
-  Future<bool> _checkFirstLaunch() async {
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    bool firstLaunch = prefs.getBool('firstLaunch') ?? true;
-    if (firstLaunch) {
-      await prefs.setBool('firstLaunch', false);
-    }
-    return firstLaunch;
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return FutureBuilder<bool>(
-      future: _checkFirstLaunch(),
-      builder: (context, snapshot) {
-        if (!snapshot.hasData) {
-          return const Center(child: CircularProgressIndicator());
-        }
-        return MyApp(isFirstLaunch: snapshot.data!);
       },
     );
   }

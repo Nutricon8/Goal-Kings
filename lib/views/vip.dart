@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:goalgenius/screens/navigation_util.dart';
+import 'package:goalgenius/utils/navigation_util.dart';
 import 'package:goalgenius/widgets/custom_filled_button.dart';
 import 'package:goalgenius/widgets/social_icons.dart';
 

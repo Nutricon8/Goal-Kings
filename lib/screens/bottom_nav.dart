@@ -9,10 +9,10 @@ import 'package:goalgenius/views/settings.dart';
 import 'package:goalgenius/views/tickets.dart';
 import 'package:goalgenius/views/tips.dart';
 import 'package:goalgenius/views/vip.dart';
-import 'package:goalgenius/widgets/custom_image.dart';
 
 class BottomNavScreen extends StatefulWidget {
-  const BottomNavScreen({super.key});
+  final bool isPremium;
+  const BottomNavScreen({required this.isPremium, super.key});
 
   @override
   BottomNavScreenState createState() => BottomNavScreenState();
@@ -25,8 +25,14 @@ class BottomNavScreenState extends State<BottomNavScreen> {
   @override
   void initState() {
     super.initState();
-    _pages = [Tips(), Tickets(), Vip(), Help(), Settings()];
-    AppOpenAdManager.loadAd();
+    _pages = [
+      Tips(isPremium: widget.isPremium),
+      Tickets(isPremium: widget.isPremium),
+      Vip(),
+      Help(),
+      Settings(),
+    ];
+    if (!widget.isPremium) AppOpenAdManager.loadAd();
   }
 
   void _onItemTapped(int index) async {
@@ -53,16 +59,9 @@ class BottomNavScreenState extends State<BottomNavScreen> {
       },
       child: Scaffold(
         appBar: AppBar(
-          leading: CustomImage(
-            imageString: "assets/logo.png",
-            width: 20,
-            height: 20,
-          ),
           title: Text(returnTitle(_selectedIndex)),
           centerTitle: true,
-          actions: [
-            IconButton(onPressed: () {}, icon: const Icon(Icons.notifications)),
-          ],
+          automaticallyImplyLeading: false,
         ),
         body: AnimatedSwitcher(
           duration: Duration(milliseconds: 500),
@@ -85,7 +84,7 @@ class BottomNavScreenState extends State<BottomNavScreen> {
         bottomNavigationBar: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            BannerAdWidget(),
+            !widget.isPremium ? BannerAdWidget() : SizedBox.shrink(),
             Padding(
               padding: const EdgeInsets.only(left: 8, right: 8),
               child: Stack(

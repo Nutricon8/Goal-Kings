@@ -1,12 +1,14 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:goalgenius/screens/sign_in_screen.dart';
 import 'package:goalgenius/utils/auth_service.dart';
 import 'package:goalgenius/utils/colors.dart';
 import 'package:goalgenius/widgets/custom_filled_button.dart';
 
 class SignUpScreen extends StatefulWidget {
-  const SignUpScreen({super.key});
+  final bool toPlans;
+  const SignUpScreen({this.toPlans = false, super.key});
 
   @override
   SignUpScreenState createState() => SignUpScreenState();
@@ -23,6 +25,23 @@ class SignUpScreenState extends State<SignUpScreen> {
   bool _isPasswordVisible = false;
   bool _isConfirmPasswordVisible = false;
 
+  @override
+  void initState() {
+    super.initState();
+    _checkUserLoggedIn();
+  }
+
+  void _checkUserLoggedIn() async {
+    final user = FirebaseAuth.instance.currentUser;
+    if (user != null) {
+      if (widget.toPlans) {
+        Navigator.pushReplacementNamed(context, "/plans");
+      } else {
+        Navigator.pushReplacementNamed(context, "/main");
+      }
+    }
+  }
+
   void handleAuth() async {
     if (_formKey.currentState!.validate()) {
       User? user = await _authService.signUp(
@@ -30,7 +49,11 @@ class SignUpScreenState extends State<SignUpScreen> {
         passwordController.text,
       );
       if (user != null) {
-        Navigator.pushNamed(context, "/main");
+        if (widget.toPlans) {
+          Navigator.pushNamed(context, "/plans");
+        } else {
+          Navigator.pushNamed(context, "/main");
+        }
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
@@ -158,7 +181,15 @@ class SignUpScreenState extends State<SignUpScreen> {
                           recognizer:
                               TapGestureRecognizer()
                                 ..onTap = () {
-                                  Navigator.pushNamed(context, "/login");
+                                  Navigator.pushReplacement(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder:
+                                          (context) => SignInScreen(
+                                            toPlans: widget.toPlans,
+                                          ),
+                                    ),
+                                  );
                                 },
                         ),
                       ],

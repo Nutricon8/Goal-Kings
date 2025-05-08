@@ -1,23 +1,50 @@
 import 'package:flutter/material.dart';
+import 'package:goalgenius/models/tip.dart';
 import 'package:goalgenius/screens/ticket_screen.dart';
+import 'package:goalgenius/utils/theme_provider.dart';
 import 'package:goalgenius/widgets/faded_divider.dart';
+import 'package:intl/intl.dart';
+import 'package:provider/provider.dart';
 
 class TicketCard extends StatelessWidget {
+  final bool userPremium;
   final bool isPremium;
-  final int games;
-  final double odds;
+  final List<Tip> games;
 
   const TicketCard({
+    required this.userPremium,
     required this.isPremium,
     required this.games,
-    required this.odds,
     super.key,
   });
 
   @override
   Widget build(BuildContext context) {
     //final themeProvider = Provider.of<ThemeProvider>(context);
-    String formattedOdds = odds.toStringAsFixed(2);
+
+    // Multiply the odds for each tip in the list
+    double getTotalOdds(List<Tip> tips) =>
+        tips.fold(1.0, (product, tip) => product * tip.oddValue);
+
+    String formattedOdds = getTotalOdds(games).toStringAsFixed(2);
+
+    final DateFormat inputFormat = DateFormat('M/d/yyyy');
+    final DateTime parsedDate = inputFormat.parse(games.first.date);
+
+    // Get today's date (with time stripped)
+    final DateTime today = DateTime.now();
+    final DateTime onlyToday = DateTime(today.year, today.month, today.day);
+    final DateTime onlyParsed = DateTime(
+      parsedDate.year,
+      parsedDate.month,
+      parsedDate.day,
+    );
+
+    // Check if the parsed date is in the past compared to today
+    final bool isPast = onlyParsed.isBefore(onlyToday);
+
+    final themeProvider = Provider.of<ThemeProvider>(context);
+
     return Card(
       margin: EdgeInsets.all(4), // Remove spacing between cards
       clipBehavior: Clip.hardEdge,
@@ -35,7 +62,15 @@ class TicketCard extends StatelessWidget {
           gradient: LinearGradient(
             begin: Alignment.centerLeft,
             end: Alignment.centerRight,
-            colors: [Colors.transparent, Colors.purpleAccent.withOpacity(0.2)],
+            colors: getGradientColors(
+              isPast,
+              (games.where((tip) => tip.won.toLowerCase() == 'won').length +
+                      games
+                          .where((tip) => tip.won.toLowerCase() == 'pending')
+                          .length) >=
+                  games.length,
+              themeProvider.isDarkMode,
+            ),
           ),
         ),
         child: InkWell(
@@ -45,9 +80,10 @@ class TicketCard extends StatelessWidget {
               MaterialPageRoute(
                 builder:
                     (context) => TicketScreen(
+                      userPremium: userPremium,
                       isPremium: isPremium,
                       games: games,
-                      odds: odds,
+                      odds: getTotalOdds(games),
                     ),
               ),
             );
@@ -87,7 +123,9 @@ class TicketCard extends StatelessWidget {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Text(
-                                "TBD",
+                                !isPast
+                                    ? "TBD"
+                                    : "${games.where((tip) => tip.won.toLowerCase() == 'won').length}/${games.length}",
                                 style: TextStyle(
                                   fontSize: 12,
                                   fontWeight: FontWeight.w400,
@@ -115,7 +153,7 @@ class TicketCard extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            "📦$games matches",
+                            "📦${games.length} matches",
                             overflow:
                                 TextOverflow.ellipsis, // Prevents overflow
                             style: const TextStyle(
@@ -146,5 +184,26 @@ class TicketCard extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+List<Color> getGradientColors(bool isPast, bool isWon, bool isDarkMode) {
+  if (isPast) {
+    if (isWon) {
+      return [
+        isDarkMode ? Colors.transparent : Colors.white.withOpacity(0.2),
+        Colors.green.withOpacity(0.4),
+      ];
+    } else {
+      return [
+        isDarkMode ? Colors.transparent : Colors.white.withOpacity(0.2),
+        Colors.red.withOpacity(0.4),
+      ];
+    }
+  } else {
+    return [
+      isDarkMode ? Colors.transparent : Colors.white.withOpacity(0.2),
+      Colors.purpleAccent.withOpacity(0.4),
+    ];
   }
 }

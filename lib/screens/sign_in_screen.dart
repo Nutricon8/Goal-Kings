@@ -1,5 +1,7 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:goalgenius/screens/sign_up_screen.dart';
 import 'package:goalgenius/utils/auth_service.dart';
 import 'package:goalgenius/utils/colors.dart';
 import 'package:goalgenius/widgets/custom_filled_button.dart';
@@ -18,6 +20,23 @@ class SignInScreenState extends State<SignInScreen> {
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
   bool _isPasswordVisible = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _checkUserLoggedIn();
+  }
+
+  void _checkUserLoggedIn() async {
+    final user = FirebaseAuth.instance.currentUser;
+    if (user != null) {
+      if (widget.toPlans) {
+        Navigator.pushReplacementNamed(context, "/plans");
+      } else {
+        Navigator.pushReplacementNamed(context, "/main");
+      }
+    }
+  }
 
   void handleAuth() async {
     if (_formKey.currentState?.validate() ?? false) {
@@ -174,7 +193,15 @@ class SignInScreenState extends State<SignInScreen> {
                           recognizer:
                               TapGestureRecognizer()
                                 ..onTap = () {
-                                  Navigator.pushNamed(context, "/register");
+                                  Navigator.pushReplacement(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder:
+                                          (context) => SignUpScreen(
+                                            toPlans: widget.toPlans,
+                                          ),
+                                    ),
+                                  );
                                 },
                         ),
                       ],

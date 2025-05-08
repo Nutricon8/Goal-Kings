@@ -7,8 +7,8 @@ import 'package:provider/provider.dart';
 
 class MatchCard extends StatelessWidget {
   final Tip tip;
-
-  const MatchCard({required this.tip, super.key});
+  final bool isPremium;
+  const MatchCard({required this.tip, required this.isPremium, super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -164,7 +164,7 @@ class MatchCard extends StatelessWidget {
 
                     SizedBox(width: 12),
                     SizedBox(
-                      width: tip.status == "finished" ? 80 : 100,
+                      width: 70,
                       height: 35,
                       child: Card(
                         margin: EdgeInsets.all(4.0),
@@ -178,8 +178,8 @@ class MatchCard extends StatelessWidget {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Text(
-                                tip.status == "finished"
-                                    ? tip.pick
+                                tip.status == "finished" || isPremium
+                                    ? "💡${tip.pick}"
                                     : "VIEW TIP",
                                 style: TextStyle(
                                   fontSize: 12,
@@ -188,17 +188,14 @@ class MatchCard extends StatelessWidget {
                               ),
                               SizedBox(width: 4),
 
-                              tip.status == "finished"
-                                  ? getTipStatusIcon(tip.won)
-                                  : Icon(
-                                    Icons.arrow_forward_ios_rounded,
-                                    size: 12,
-                                  ),
+                              getTipStatusIcon(tip.won),
                             ],
                           ),
                         ),
                       ),
                     ),
+                    SizedBox(width: 12),
+                    Icon(Icons.arrow_forward_ios_rounded, size: 12),
                   ],
                 ),
               ),

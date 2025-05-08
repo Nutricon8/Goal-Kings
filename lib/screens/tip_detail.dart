@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:goalgenius/ads/banner.dart';
 import 'package:goalgenius/ads/rewarded.dart';
 import 'package:goalgenius/models/tip.dart';
-import 'package:goalgenius/screens/navigation_util.dart';
+import 'package:goalgenius/utils/navigation_util.dart';
 import 'package:goalgenius/utils/user_data_service.dart';
 import 'package:goalgenius/widgets/custom_appbar.dart';
 import 'package:goalgenius/widgets/custom_filled_button.dart';
@@ -30,9 +30,6 @@ class _TipDetailState extends State<TipDetail> {
     super.initState();
     rewardedAdHelper.loadAd();
 
-    // Default: allow viewing if tip is finished
-    canView = widget.tip.status == "finished";
-
     _initUser(); // async logic here
   }
 
@@ -45,8 +42,9 @@ class _TipDetailState extends State<TipDetail> {
       if (!mounted) return;
 
       setState(() {
-        // Update canView based on premium status
-        canView = UserDataService().isPremium;
+        // allow viewing if tip is finished or premium status
+        canView =
+            UserDataService().isPremium || widget.tip.status == "finished";
         isPremium = UserDataService().isPremium;
       });
     }
@@ -68,29 +66,44 @@ class _TipDetailState extends State<TipDetail> {
                         ? Column(
                           spacing: 12,
                           children: [
-                            CustomOutlinedButton(
-                              text: "Unlock With Free Ads",
-                              onPressed: () {
-                                rewardedAdHelper.showAd(
-                                  context: context,
-                                  onRewardEarned: () {
-                                    setState(() {
-                                      canView = true;
-                                    });
-                                  },
-                                );
-                              },
-                            ),
-                            FadedDivider(
-                              color: Colors.purpleAccent,
-                              thickness: 1,
-                              height: 1,
-                              fadeWidth: 60,
-                            ),
-                            CustomFilledButton(
-                              text: "Unlock With VIP Membership",
-                              onPressed: () => {conditionalNavigation(context)},
-                            ),
+                            widget.tip.premium
+                                ? CustomFilledButton(
+                                  text: "Unlock With VIP Membership",
+                                  onPressed:
+                                      () => {conditionalNavigation(context)},
+                                )
+                                : Column(
+                                  children: [
+                                    CustomOutlinedButton(
+                                      text: "Unlock With Free Ads",
+                                      onPressed: () {
+                                        rewardedAdHelper.showAd(
+                                          context: context,
+                                          onRewardEarned: () {
+                                            setState(() {
+                                              canView = true;
+                                            });
+                                          },
+                                        );
+                                      },
+                                    ),
+                                    SizedBox(height: 4),
+                                    FadedDivider(
+                                      color: Colors.purpleAccent,
+                                      thickness: 1,
+                                      height: 1,
+                                      fadeWidth: 60,
+                                    ),
+                                    SizedBox(height: 4),
+                                    CustomFilledButton(
+                                      text: "Unlock With VIP Membership",
+                                      onPressed:
+                                          () => {
+                                            conditionalNavigation(context),
+                                          },
+                                    ),
+                                  ],
+                                ),
                           ],
                         )
                         : CustomFilledButton(
@@ -103,7 +116,7 @@ class _TipDetailState extends State<TipDetail> {
               : SizedBox.shrink(),
 
           SocialIcons(),
-          BannerAdWidget(),
+          !isPremium ? BannerAdWidget() : SizedBox.shrink(),
         ],
       ),
     );

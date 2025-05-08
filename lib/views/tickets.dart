@@ -7,7 +7,8 @@ import 'package:goalgenius/widgets/ticket_card.dart';
 import 'package:intl/intl.dart';
 
 class Tickets extends StatefulWidget {
-  const Tickets({super.key});
+  final bool isPremium;
+  const Tickets({required this.isPremium, super.key});
 
   @override
   State<Tickets> createState() => _TicketsState();
@@ -24,7 +25,7 @@ class _TicketsState extends State<Tickets> {
   @override
   void initState() {
     super.initState();
-    interstitialAdHelper.loadAd();
+    if (!widget.isPremium) interstitialAdHelper.loadAd();
   }
 
   @override
@@ -67,38 +68,28 @@ class _TicketsState extends State<Tickets> {
           final premiumTips = allTips.where((tip) => tip.premium).toList();
           final freeTips = allTips.where((tip) => !tip.premium).toList();
 
-          // Multiply the odds for each tip in the list
-          double getTotalOdds(List<Tip> tips) =>
-              tips.fold(1.0, (product, tip) => product * tip.oddValue);
-
-          int totalPremiumGames = premiumTips.length;
-          double totalPremiumOdds = getTotalOdds(premiumTips);
-
-          int totalFreeGames = freeTips.length;
-          double totalFreeOdds = getTotalOdds(freeTips);
-
           return Padding(
             padding: const EdgeInsets.all(8.0),
             child:
-                (totalPremiumGames == 0 && totalFreeGames == 0)
+                (allTips.isEmpty)
                     ? const Center(
                       child: Text('No tickets available for this date'),
                     )
                     : Column(
                       children: [
-                        if (totalPremiumGames > 0)
+                        if (premiumTips.isNotEmpty)
                           TicketCard(
+                            userPremium: widget.isPremium,
                             isPremium: true,
-                            games: totalPremiumGames,
-                            odds: totalPremiumOdds,
+                            games: premiumTips,
                           ),
-                        if (totalPremiumGames > 0 && totalFreeGames > 0)
+                        if (premiumTips.isNotEmpty && freeTips.isNotEmpty)
                           const SizedBox(height: 16),
-                        if (totalFreeGames > 0)
+                        if (freeTips.isNotEmpty)
                           TicketCard(
+                            userPremium: widget.isPremium,
                             isPremium: false,
-                            games: totalFreeGames,
-                            odds: totalFreeOdds,
+                            games: freeTips,
                           ),
                       ],
                     ),

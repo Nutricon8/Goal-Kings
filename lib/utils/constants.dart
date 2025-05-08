@@ -4,9 +4,8 @@ const String interstitialId = 'ca-app-pub-3940256099942544/1033173712';
 const String rewardedId = 'ca-app-pub-3940256099942544/5224354917';
 const String oneSignalAppID = '0441dbb5-de09-4b9a-9104-27011efb22e1';
 
-//paystack
-const String paystackSecretKey =
-    'sk_test_f94cc0c4ef3aca7f7005b324d8ee1d8027c25cc6';
+const String consumerKey = "nbZBtDnSEt9X+l0cHNDFren+7dTQIJXl";
+const String consumerSecret = "3p2NhatNMO64hzQpqGUs062LTvE=";
 
 //social urls
 const String facebookUrl =

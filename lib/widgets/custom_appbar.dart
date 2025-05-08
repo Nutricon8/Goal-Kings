@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:goalgenius/models/tip.dart';
 import 'package:goalgenius/utils/colors.dart';
 import 'package:goalgenius/widgets/custom_image.dart';
+import 'package:intl/intl.dart';
 
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final Tip tip;
@@ -16,6 +17,9 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
+    final DateFormat inputFormat = DateFormat('M/d/yyyy');
+    final DateTime parsedDate = inputFormat.parse(tip.date);
+    String formattedDate = formatFriendlyDate(parsedDate);
     return AppBar(
       leading: IconButton(
         icon: const Icon(Icons.arrow_back_ios_new),
@@ -26,7 +30,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       title: Column(
         children: [
           Text(
-            tip.date,
+            formattedDate,
             style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
           ),
           SizedBox(height: 4),
@@ -41,10 +45,10 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
         Padding(
           padding: EdgeInsets.only(right: 16.0), // Adjust spacing as needed
           child: Text(
-            tip.odd,
+            '@${tip.odd}',
             style: TextStyle(
               fontWeight: FontWeight.w600,
-              fontSize: 12.0,
+              fontSize: 16.0,
               color: greenColor,
             ),
           ),
@@ -189,5 +193,30 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
         ),
       ),
     );
+  }
+}
+
+// Helper to format date with ordinal suffix
+String formatFriendlyDate(DateTime date) {
+  String day = date.day.toString();
+  String suffix = getDaySuffix(date.day);
+  String month = DateFormat('MMMM').format(date); // Full month
+  String year = date.year.toString();
+
+  return '$day$suffix $month $year';
+}
+
+// Helper to get the ordinal suffix
+String getDaySuffix(int day) {
+  if (day >= 11 && day <= 13) return 'th';
+  switch (day % 10) {
+    case 1:
+      return 'st';
+    case 2:
+      return 'nd';
+    case 3:
+      return 'rd';
+    default:
+      return 'th';
   }
 }

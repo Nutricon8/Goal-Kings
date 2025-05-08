@@ -7,7 +7,8 @@ import 'package:goalgenius/widgets/match_card.dart';
 import 'package:intl/intl.dart';
 
 class Tips extends StatefulWidget {
-  const Tips({super.key});
+  final bool isPremium;
+  const Tips({required this.isPremium, super.key});
 
   @override
   State<Tips> createState() => _TipsState();
@@ -24,7 +25,7 @@ class _TipsState extends State<Tips> {
   @override
   void initState() {
     super.initState();
-    interstitialAdHelper.loadAd();
+    if (!widget.isPremium) interstitialAdHelper.loadAd();
   }
 
   @override
@@ -108,7 +109,12 @@ class _TipsState extends State<Tips> {
                                 ),
                               ),
                             ),
-                            ...tipsOfType.map((tip) => MatchCard(tip: tip)),
+                            ...tipsOfType.map(
+                              (tip) => MatchCard(
+                                tip: tip,
+                                isPremium: widget.isPremium,
+                              ),
+                            ),
                           ],
                         ),
                       );

@@ -1,10 +1,27 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:goalgenius/widgets/custom_filled_button.dart';
 import 'package:goalgenius/widgets/custom_outlined_button.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-class OnboardingScreen extends StatelessWidget {
+class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
+
+  @override
+  OnboardingScreenState createState() => OnboardingScreenState();
+}
+
+class OnboardingScreenState extends State<OnboardingScreen> {
+  @override
+  void initState() {
+    super.initState();
+    _checkUserLoggedIn();
+  }
+
+  void _checkUserLoggedIn() async {
+    final user = FirebaseAuth.instance.currentUser;
+    if (user != null) Navigator.pushReplacementNamed(context, "/main");
+  }
 
   @override
   Widget build(BuildContext context) {

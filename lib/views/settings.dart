@@ -1,6 +1,9 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:goalgenius/utils/auth_service.dart';
 import 'package:goalgenius/utils/constants.dart';
 import 'package:goalgenius/utils/url_manager.dart';
+import 'package:goalgenius/widgets/faded_divider.dart';
 import 'package:goalgenius/widgets/social_icons.dart';
 import 'package:goalgenius/utils/theme_provider.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -45,6 +48,8 @@ class _SettingsState extends State<Settings> {
       SnackBar(content: Text(message), duration: Duration(seconds: 1)),
     );
   }
+
+  final currentUser = FirebaseAuth.instance.currentUser;
 
   @override
   Widget build(BuildContext context) {
@@ -144,11 +149,51 @@ class _SettingsState extends State<Settings> {
             url: contactUrl,
             icon: Icon(Icons.message_rounded),
           ),
-          SettingsItem(
-            title: 'Report an issue',
-            url: reportUrl,
-            icon: Icon(Icons.info_outline_rounded),
-          ),
+          currentUser != null
+              ? Column(
+                children: [
+                  SizedBox(height: 12),
+                  FadedDivider(
+                    color: Colors.grey,
+                    thickness: 1,
+                    height: 1,
+                    fadeWidth: 40,
+                  ),
+                  SizedBox(height: 12),
+                  Card(
+                    margin: EdgeInsets.all(4.0),
+                    clipBehavior: Clip.hardEdge,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8.0),
+                      side: BorderSide(
+                        color: Colors.grey, // Grey border
+                        width: .5, // Border width
+                      ),
+                    ),
+                    child: InkWell(
+                      onTap: () {
+                        AuthService().signOut();
+                      },
+                      child: ListTile(
+                        contentPadding: EdgeInsets.symmetric(horizontal: 8),
+                        title: Text(
+                          "Log out",
+                          style: TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        trailing: Padding(
+                          padding: EdgeInsets.all(8),
+                          child: Icon(Icons.logout_rounded, size: 28),
+                        ),
+                      ),
+                    ),
+                  ),
+                  SizedBox(height: 12),
+                ],
+              )
+              : SizedBox.shrink(),
           SocialIcons(),
         ],
       ),

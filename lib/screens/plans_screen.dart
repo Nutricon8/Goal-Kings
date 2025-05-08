@@ -1,13 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:goalgenius/widgets/plan_card.dart';
 
-class PaymentPage extends StatelessWidget {
-  const PaymentPage({super.key});
+class PlansScreen extends StatelessWidget {
+  const PlansScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Plans'), centerTitle: true),
+      appBar: AppBar(
+        leading: IconButton(
+          icon: Icon(Icons.arrow_back_ios_new_rounded),
+          onPressed: () {
+            Navigator.pop(context);
+          },
+        ),
+        title: const Text('Plans'),
+        centerTitle: true,
+      ),
       body: Padding(
         padding: EdgeInsets.all(8),
         child: Column(
@@ -15,9 +24,9 @@ class PaymentPage extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             SizedBox(height: 8),
-            PlanCard(charge: 3000.00, billing: "Weekly"),
-            PlanCard(charge: 9500.00, billing: "Monthly", isPopular: true),
-            PlanCard(charge: 86000.00, billing: "Yearly"),
+            PlanCard(charge: 2.00, billing: "Weekly"),
+            //PlanCard(charge: 7500.00, billing: "Monthly", isPopular: true),
+            //PlanCard(charge: 86000.00, billing: "Yearly"),
             Padding(
               padding: EdgeInsets.all(8),
               child: Column(

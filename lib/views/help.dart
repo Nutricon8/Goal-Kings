@@ -14,22 +14,19 @@ class _HelpState extends State<Help> {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12.0),
-      child: Column(
-        children: [
-          Expanded(
-            child: ListView.builder(
-              itemCount: faqs.length,
-              itemBuilder: (context, index) {
-                final faq = faqs[index];
-                return CustomFAQ(
-                  question: faq['question']!,
-                  answer: faq['answer']!,
-                );
-              },
-            ),
-          ),
-          SocialIcons(),
-        ],
+      child: ListView.builder(
+        itemCount: faqs.length + 1, // +1 for the SocialIcons
+        itemBuilder: (context, index) {
+          if (index < faqs.length) {
+            final faq = faqs[index];
+            return CustomFAQ(
+              question: faq['question']!,
+              answer: faq['answer']!,
+            );
+          } else {
+            return SocialIcons();
+          }
+        },
       ),
     );
   }
@@ -79,8 +76,7 @@ class CustomFAQState extends State<CustomFAQ> {
             AnimatedCrossFade(
               firstChild: Container(),
               secondChild: Padding(
-                //padding: EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
-                padding: EdgeInsets.all(0),
+                padding: EdgeInsets.symmetric(horizontal: 8.0, vertical: 4.0),
                 child: Text(widget.answer, textAlign: TextAlign.start),
               ),
               crossFadeState:
