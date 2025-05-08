@@ -74,7 +74,6 @@ class _TicketScreenState extends State<TicketScreen> {
         ),
         title: Text("Ticket"),
         centerTitle: true,
-        actions: [IconButton(icon: const Icon(Icons.share), onPressed: () {})],
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 8),
@@ -94,17 +93,6 @@ class _TicketScreenState extends State<TicketScreen> {
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             crossAxisAlignment: CrossAxisAlignment.center,
                             children: [
-                              CustomImage(
-                                imageString: "assets/logo.png",
-                                width: 32,
-                                height: 32,
-                              ),
-                              FadedDivider(
-                                color: Colors.grey,
-                                thickness: 1,
-                                height: 1,
-                                fadeWidth: 40,
-                              ),
                               Row(
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,

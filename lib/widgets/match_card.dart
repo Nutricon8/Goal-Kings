@@ -164,7 +164,7 @@ class MatchCard extends StatelessWidget {
 
                     SizedBox(width: 12),
                     SizedBox(
-                      width: 70,
+                      width: tip.status == "finished" || isPremium ? 80 : 100,
                       height: 35,
                       child: Card(
                         margin: EdgeInsets.all(4.0),

@@ -171,8 +171,8 @@ class _SettingsState extends State<Settings> {
                       ),
                     ),
                     child: InkWell(
-                      onTap: () {
-                        AuthService().signOut();
+                      onTap: () async {
+                        await AuthService().signOut();
                       },
                       child: ListTile(
                         contentPadding: EdgeInsets.symmetric(horizontal: 8),

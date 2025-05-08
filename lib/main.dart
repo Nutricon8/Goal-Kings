@@ -2,6 +2,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:goalgenius/firebase_options.dart';
+import 'package:goalgenius/screens/alternative_plans.dart';
 import 'package:goalgenius/screens/bottom_nav.dart';
 import 'package:goalgenius/screens/onboarding_screen.dart';
 import 'package:goalgenius/screens/plans_screen.dart';
@@ -439,7 +440,7 @@ class MyAppState extends State<MyApp> with WidgetsBindingObserver {
             page = PlansScreen();
             break;
           case '/alternative-plans':
-            page = PlansScreen();
+            page = AlternativePlans();
             break;
           default:
             page = OnboardingScreen();

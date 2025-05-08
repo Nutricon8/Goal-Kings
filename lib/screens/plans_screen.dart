@@ -24,8 +24,17 @@ class PlansScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             SizedBox(height: 8),
-            PlanCard(charge: 2.00, billing: "Weekly"),
-            //PlanCard(charge: 7500.00, billing: "Monthly", isPopular: true),
+            PlanCard(
+              charge: 1750.00,
+              billing: "Weekly",
+              text: "VIP Membership For 7 Days",
+            ),
+            PlanCard(
+              charge: 7500.00,
+              billing: "Monthly",
+              isPopular: true,
+              text: "VIP Membership For 30 Days",
+            ),
             //PlanCard(charge: 86000.00, billing: "Yearly"),
             Padding(
               padding: EdgeInsets.all(8),

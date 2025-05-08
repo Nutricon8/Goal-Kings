@@ -1,7 +1,5 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:goalgenius/screens/plans_screen.dart';
-import 'package:goalgenius/utils/constants.dart';
 import 'package:goalgenius/utils/payments.dart';
 import 'package:goalgenius/utils/user_data_service.dart';
 import 'package:goalgenius/screens/payments_screen.dart';
@@ -11,11 +9,13 @@ class PlanCard extends StatelessWidget {
   final bool isPopular;
   final String billing;
   final double charge;
+  final String text;
 
   const PlanCard({
     this.isPopular = false,
     required this.charge,
     required this.billing,
+    required this.text,
     super.key,
   });
 
@@ -229,17 +229,17 @@ class PlanCard extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.center,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
+                        /*Text(
                           "First day is free",
                           overflow: TextOverflow.ellipsis, // Prevents overflow
                           style: const TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w400,
                           ),
-                        ),
-                        SizedBox(height: 4),
+                        ),*/
+                        SizedBox(height: 12),
                         Text(
-                          "First 3 days are free",
+                          text,
                           overflow: TextOverflow.ellipsis, // Prevents overflow
                           style: const TextStyle(
                             fontSize: 12,
