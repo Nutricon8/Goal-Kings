@@ -1,4 +1,4 @@
-# Goalgenius
+# Goal Genius
 
 A new Flutter project.
 

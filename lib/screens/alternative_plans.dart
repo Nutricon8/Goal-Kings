@@ -54,6 +54,7 @@ class _AlternativePlansState extends State<AlternativePlans> {
                   onRewardEarned: () async {
                     setState(() {
                       adsWatched += 1;
+                      rewardedAdHelper.loadAd();
                     });
 
                     if (adsWatched >= 3) {

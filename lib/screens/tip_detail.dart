@@ -116,6 +116,7 @@ class _TipDetailState extends State<TipDetail> {
               : SizedBox.shrink(),
           isPremium ? Expanded(child: SizedBox()) : SizedBox.shrink(),
           SocialIcons(),
+          SizedBox(height: 12),
           !isPremium ? BannerAdWidget() : SizedBox.shrink(),
         ],
       ),
