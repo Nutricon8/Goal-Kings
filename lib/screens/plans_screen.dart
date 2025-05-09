@@ -25,12 +25,12 @@ class PlansScreen extends StatelessWidget {
           children: [
             SizedBox(height: 8),
             PlanCard(
-              charge: 1750.00,
+              charge: 1200.00,
               billing: "Weekly",
               text: "VIP Membership For 7 Days",
             ),
             PlanCard(
-              charge: 7500.00,
+              charge: 4500.00,
               billing: "Monthly",
               isPopular: true,
               text: "VIP Membership For 30 Days",
