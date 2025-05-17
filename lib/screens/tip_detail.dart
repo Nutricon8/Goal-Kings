@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:goalgenius/ads/banner.dart';
@@ -58,63 +60,188 @@ class _TipDetailState extends State<TipDetail> {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          !isPremium
-              ? Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16, vertical: 32),
-                child:
-                    widget.tip.status == "pending"
-                        ? Column(
-                          spacing: 12,
-                          children: [
-                            widget.tip.premium
-                                ? CustomFilledButton(
-                                  text: "Unlock With VIP Membership",
-                                  onPressed:
-                                      () => {conditionalNavigation(context)},
-                                )
-                                : Column(
-                                  children: [
-                                    CustomOutlinedButton(
-                                      text: "Unlock With Free Ads",
-                                      onPressed: () {
-                                        rewardedAdHelper.showAd(
-                                          context: context,
-                                          onRewardEarned: () {
-                                            setState(() {
-                                              canView = true;
-                                            });
-                                          },
-                                        );
-                                      },
-                                    ),
-                                    SizedBox(height: 4),
-                                    FadedDivider(
-                                      color: Colors.purpleAccent,
-                                      thickness: 1,
-                                      height: 1,
-                                      fadeWidth: 60,
-                                    ),
-                                    SizedBox(height: 4),
-                                    CustomFilledButton(
-                                      text: "Unlock With VIP Membership",
-                                      onPressed:
-                                          () => {
-                                            conditionalNavigation(context),
-                                          },
-                                    ),
-                                  ],
+          Expanded(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                SizedBox(height: 12),
+                FadedDivider(
+                  color: Colors.grey,
+                  thickness: 1,
+                  height: 1,
+                  fadeWidth: 40,
+                ),
+                SizedBox(height: 12),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        children: [
+                          Center(
+                            child: Text(
+                              "Tip",
+                              style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w400,
+                              ),
+                            ),
+                          ),
+                          SizedBox(height: 6),
+                          Center(
+                            child: Card(
+                              margin: EdgeInsets.all(4.0),
+                              clipBehavior: Clip.hardEdge,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(4.0),
+                                side: BorderSide(color: Colors.grey, width: .5),
+                              ),
+                              child: Padding(
+                                padding: EdgeInsets.symmetric(vertical: 6),
+                                child: Center(
+                                  child:
+                                      !canView
+                                          ? ImageFiltered(
+                                            imageFilter: ImageFilter.blur(
+                                              sigmaX: 5,
+                                              sigmaY: 5,
+                                            ),
+                                            child: Text(
+                                              widget.tip.pick,
+                                              style: TextStyle(
+                                                fontSize: 12,
+                                                fontWeight: FontWeight.w400,
+                                              ),
+                                            ),
+                                          )
+                                          : Text(
+                                            widget.tip.pick,
+                                            style: TextStyle(
+                                              fontSize: 12,
+                                              fontWeight: FontWeight.w400,
+                                            ),
+                                          ),
                                 ),
-                          ],
-                        )
-                        : CustomFilledButton(
-                          text: "Join VIP Membership",
-                          onPressed: () {
-                            conditionalNavigation(context);
-                          },
-                        ),
-              )
-              : SizedBox.shrink(),
-          isPremium ? Expanded(child: SizedBox()) : SizedBox.shrink(),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+
+                    Expanded(
+                      child: Column(
+                        children: [
+                          Center(
+                            child: Text(
+                              "Odd",
+                              style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w400,
+                              ),
+                            ),
+                          ),
+                          SizedBox(height: 6),
+                          Card(
+                            margin: EdgeInsets.all(4.0),
+                            clipBehavior: Clip.hardEdge,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(4.0),
+                              side: BorderSide(color: Colors.grey, width: .5),
+                            ),
+                            child: Padding(
+                              padding: EdgeInsets.symmetric(vertical: 6),
+                              child: Center(
+                                child: Text(
+                                  widget.tip.odd,
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w400,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+                SizedBox(height: 12),
+                FadedDivider(
+                  color: Colors.grey,
+                  thickness: 1,
+                  height: 1,
+                  fadeWidth: 40,
+                ),
+                SizedBox(height: 12),
+                !isPremium
+                    ? Padding(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 32,
+                      ),
+                      child:
+                          widget.tip.status == "pending"
+                              ? Column(
+                                spacing: 12,
+                                children: [
+                                  widget.tip.premium
+                                      ? CustomFilledButton(
+                                        text: "Unlock With VIP Membership",
+                                        onPressed:
+                                            () => {
+                                              conditionalNavigation(context),
+                                            },
+                                      )
+                                      : Column(
+                                        children: [
+                                          CustomOutlinedButton(
+                                            text: "Unlock With Free Ads",
+                                            onPressed: () {
+                                              rewardedAdHelper.showAd(
+                                                context: context,
+                                                onRewardEarned: () {
+                                                  setState(() {
+                                                    canView = true;
+                                                  });
+                                                },
+                                              );
+                                            },
+                                          ),
+                                          SizedBox(height: 4),
+                                          FadedDivider(
+                                            color: Colors.purpleAccent,
+                                            thickness: 1,
+                                            height: 1,
+                                            fadeWidth: 60,
+                                          ),
+                                          SizedBox(height: 4),
+                                          CustomFilledButton(
+                                            text: "Unlock With VIP Membership",
+                                            onPressed:
+                                                () => {
+                                                  conditionalNavigation(
+                                                    context,
+                                                  ),
+                                                },
+                                          ),
+                                        ],
+                                      ),
+                                ],
+                              )
+                              : CustomFilledButton(
+                                text: "Join VIP Membership",
+                                onPressed: () {
+                                  conditionalNavigation(context);
+                                },
+                              ),
+                    )
+                    : SizedBox.shrink(),
+                //isPremium ? Expanded(child: SizedBox()) : SizedBox.shrink(),
+              ],
+            ),
+          ),
           SocialIcons(),
           SizedBox(height: 12),
           !isPremium ? BannerAdWidget() : SizedBox.shrink(),

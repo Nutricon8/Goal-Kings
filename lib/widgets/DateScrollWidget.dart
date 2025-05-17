@@ -13,7 +13,7 @@ class DateScrollWidgetState extends State<DateScrollWidget>
     with AutomaticKeepAliveClientMixin {
   @override
   bool get wantKeepAlive => true; // Keep widget alive
-  int selectedIndex = 3; // Default to today (middle of the list)
+  int selectedIndex = 6;
 
   List<Map<String, String>> getDateRange(int pastDays, int futureDays) {
     List<Map<String, String>> dateList = [];
@@ -34,7 +34,7 @@ class DateScrollWidgetState extends State<DateScrollWidget>
 
   @override
   Widget build(BuildContext context) {
-    List<Map<String, String>> dateList = getDateRange(3, 7);
+    List<Map<String, String>> dateList = getDateRange(6, 0);
     return Container(
       height: 52,
       child: ListView.builder(

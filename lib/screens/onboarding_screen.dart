@@ -33,7 +33,7 @@ class OnboardingScreenState extends State<OnboardingScreen> {
             padding: EdgeInsets.symmetric(horizontal: 9.0, vertical: 10.0),
             child: TextButton(
               onPressed: () {
-                Navigator.pushNamed(context, "/main");
+                Navigator.pushReplacementNamed(context, "/main");
               },
               child: Text(
                 'Skip',
@@ -80,6 +80,13 @@ class OnboardingScreenState extends State<OnboardingScreen> {
                   text: 'Create account',
                   onPressed: () {
                     Navigator.pushNamed(context, "/register");
+                  },
+                ),
+                SizedBox(height: 16),
+                CustomOutlinedButton(
+                  text: 'Continue as guest',
+                  onPressed: () {
+                    Navigator.pushReplacementNamed(context, "/main");
                   },
                 ),
               ],

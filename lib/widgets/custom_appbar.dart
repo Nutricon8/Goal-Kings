@@ -1,8 +1,5 @@
-import 'dart:ui';
-
 import 'package:flutter/material.dart';
 import 'package:goalgenius/models/tip.dart';
-import 'package:goalgenius/utils/colors.dart';
 import 'package:goalgenius/widgets/custom_image.dart';
 import 'package:intl/intl.dart';
 
@@ -27,32 +24,37 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
           Navigator.pop(context);
         },
       ),
-      title: Column(
-        children: [
-          Text(
-            formattedDate,
-            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-          ),
-          SizedBox(height: 8),
-          Text(
-            tip.time,
-            style: TextStyle(fontSize: 14, fontWeight: FontWeight.w400),
-          ),
-        ],
+      title: Text(
+        "${formattedDate} at ${tip.time}",
+        style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
       ),
       centerTitle: true,
       actions: [
-        Padding(
-          padding: EdgeInsets.only(right: 16.0), // Adjust spacing as needed
-          child: Text(
-            '@${tip.odd}',
-            style: TextStyle(
-              fontWeight: FontWeight.w600,
-              fontSize: 16.0,
-              color: greenColor,
-            ),
-          ),
-        ),
+        tip.status == "pending"
+            ? Container(
+              width: 41.0,
+              height: 20.0,
+              margin: EdgeInsets.symmetric(horizontal: 12),
+              decoration: BoxDecoration(
+                color: Colors.red, // Set the background color to red
+                borderRadius: BorderRadius.circular(
+                  20.0,
+                ), // Set the border radius
+              ),
+              child: Center(
+                child: Text(
+                  "TBD",
+                  style: TextStyle(
+                    color:
+                        Colors
+                            .white, // Text color to contrast with the red background
+                    fontWeight: FontWeight.bold,
+                    fontSize: 12.0, // Adjust font size if needed
+                  ),
+                ),
+              ),
+            )
+            : SizedBox.shrink(),
       ],
       bottom: PreferredSize(
         preferredSize: const Size.fromHeight(150.0),
@@ -98,7 +100,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                       ),
                       SizedBox(height: 4),
                       SizedBox(
-                        width: 100,
+                        width: 80,
                         height: 35,
                         child: Card(
                           margin: EdgeInsets.all(4.0),
@@ -108,60 +110,13 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                             side: BorderSide(color: Colors.grey, width: .5),
                           ),
                           child: Center(
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                              children: [
-                                Text(
-                                  "Pick:",
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w400,
-                                  ),
-                                ),
-
-                                !canView
-                                    ? ImageFiltered(
-                                      imageFilter: ImageFilter.blur(
-                                        sigmaX: 5,
-                                        sigmaY: 5,
-                                      ),
-                                      child: Text(
-                                        tip.pick,
-                                        style: TextStyle(
-                                          fontSize: 12,
-                                          fontWeight: FontWeight.w400,
-                                        ),
-                                      ),
-                                    )
-                                    : Text(
-                                      tip.pick,
-                                      style: TextStyle(
-                                        fontSize: 12,
-                                        fontWeight: FontWeight.w400,
-                                      ),
-                                    ),
-                              ],
-                            ) /*Stack(
-                              children: [
-                                Text(
-                                  tip.pick,
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w400,
-                                  ),
-                                ),
-
-                                Positioned.fill(
-                                  child: BackdropFilter(
-                                    filter: ImageFilter.blur(
-                                      sigmaX: 7,
-                                      sigmaY: 7,
-                                    ),
-                                    child: Container(color: Colors.transparent),
-                                  ),
-                                ),
-                              ],
-                            ),*/,
+                            child: Text(
+                              tip.premium ? "VIP👑" : "FREE🆓",
+                              style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w400,
+                              ),
+                            ),
                           ),
                         ),
                       ),

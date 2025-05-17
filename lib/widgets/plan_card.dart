@@ -1,5 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:paystack_for_flutter/paystack_for_flutter.dart';
+import 'package:paystack_payment/paystack_payment.dart';
 import 'package:goalgenius/utils/payments.dart';
 import 'package:goalgenius/utils/user_data_service.dart';
 import 'package:goalgenius/screens/payments_screen.dart';
@@ -22,6 +24,9 @@ class PlanCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final currentUser = FirebaseAuth.instance.currentUser;
+    final paystack = PaystackPayment(
+      secretKey: 'sk_test_f94cc0c4ef3aca7f7005b324d8ee1d8027c25cc6',
+    );
     void showLoadingDialog(BuildContext context) {
       showDialog(
         context: context,
@@ -45,6 +50,52 @@ class PlanCard extends StatelessWidget {
               ),
             ),
       );
+    }
+
+    void successCallback() async {
+      final now = DateTime.now().toUtc();
+      late DateTime endDate;
+
+      switch (billing) {
+        case "Weekly":
+          endDate = now.add(const Duration(days: 7));
+          break;
+        case "Monthly":
+          endDate = DateTime.utc(now.year, now.month + 1, now.day);
+          break;
+        case "Yearly":
+          endDate = DateTime.utc(now.year + 1, now.month, now.day);
+          break;
+        default:
+          endDate = now; // fallback in case billing is unknown
+      }
+
+      await UserDataService()
+          .updateUserField(currentUser?.email, "subscription", {
+            'plan': billing,
+            'startDate': now.toIso8601String(),
+            'endDate': endDate.toIso8601String(),
+          })
+          .then((_) async {
+            await UserDataService().updateUserField(
+              currentUser?.email,
+              "isPremium",
+              true,
+            );
+          });
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text("You Successfully Subscribed To $billing VIP!"),
+          duration: Duration(seconds: 2),
+          behavior: SnackBarBehavior.floating,
+          backgroundColor: Colors.green,
+        ),
+      );
+
+      // Wait for 2 seconds before navigating back
+      await Future.delayed(Duration(seconds: 2));
+      Navigator.pop(context);
     }
 
     void makePesapalPayment() async {
@@ -76,57 +127,7 @@ class PlanCard extends StatelessWidget {
                 (_) => PaymentsScreen(
                   iframeUrl: order.redirectUrl, // The iframe URL
                   orderTrackingId: order.orderTrackingId, // Order tracking ID
-                  onPaymentCompleted: (status) async {
-                    final now = DateTime.now().toUtc();
-                    late DateTime endDate;
-
-                    switch (billing) {
-                      case "Weekly":
-                        endDate = now.add(const Duration(days: 7));
-                        break;
-                      case "Monthly":
-                        endDate = DateTime.utc(
-                          now.year,
-                          now.month + 1,
-                          now.day,
-                        );
-                        break;
-                      case "Yearly":
-                        endDate = DateTime.utc(
-                          now.year + 1,
-                          now.month,
-                          now.day,
-                        );
-                        break;
-                      default:
-                        endDate = now; // fallback in case billing is unknown
-                    }
-
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        content: Text("Transaction Successful!"),
-                        duration: Duration(seconds: 2),
-                        behavior: SnackBarBehavior.floating,
-                      ),
-                    );
-
-                    await UserDataService()
-                        .updateUserField(currentUser?.email, "subscription", {
-                          'plan': billing,
-                          'startDate': now.toIso8601String(),
-                          'endDate': endDate.toIso8601String(),
-                        })
-                        .then((_) async {
-                          await UserDataService().updateUserField(
-                            currentUser?.email,
-                            "isPremium",
-                            true,
-                          );
-                        });
-                    // Wait for 2 seconds before navigating back
-                    await Future.delayed(Duration(seconds: 2));
-                    Navigator.pop(context);
-                  },
+                  onPaymentCompleted: (status) => successCallback(),
                 ),
           ),
         );
@@ -155,7 +156,64 @@ class PlanCard extends StatelessWidget {
         ),
         child: InkWell(
           onTap: () {
-            makePesapalPayment();
+            PaystackFlutter().pay(
+              context: context,
+              secretKey:
+                  'sk_test_f94cc0c4ef3aca7f7005b324d8ee1d8027c25cc6', // Your Paystack secret key gotten from your Paystack dashboard.
+              amount:
+                  charge *
+                  100, // The amount to be charged in the smallest currency unit. If amount is 600, multiply by 100(600*100)
+              email:
+                  currentUser?.email ??
+                  'customeremail@gmail.com', // The customer's email address.
+              //firstName: 'Victor', // Customer's first name
+              //lastName: 'Ebuka', // Customer's last name
+              callbackUrl:
+                  'https://goalgenius.onrender.com', // The URL to which Paystack will redirect the user after the transaction.
+              showProgressBar:
+                  true, // If true, it shows progress bar to inform user an action is in progress when getting checkout link from Paystack.
+              paymentOptions: [
+                PaymentOption.card,
+                PaymentOption.bankTransfer,
+                PaymentOption.mobileMoney,
+              ],
+              currency: Currency.KES,
+              metaData: {
+                "product_name": "$billing plan",
+                "product_quantity": 1,
+                "product_price": charge,
+              }, // Additional metadata to be associated with the transaction
+              onSuccess:
+                  (paystackCallback) =>
+                      successCallback(), // A callback function to be called when the payment is successful.
+              onCancelled: (paystackCallback) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(
+                      'Transaction Failed/Not successful::::${paystackCallback.reference}',
+                    ),
+                    backgroundColor: Colors.red,
+                  ),
+                );
+              }, // A callback function to be called when the payment is canceled.
+            );
+            /*paystack.pay(
+              context: context,
+              email: currentUser?.email ?? 'customeremail@gmail.com',
+              amount: charge,
+              currency: 'KES',
+              onSuccess: (response) => successCallback(),
+              onError: (response) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text('Error: ${response.message}')),
+                );
+              },
+              onCancel: (response) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text('Cancelled: ${response.message}')),
+                );
+              },
+            );*/
           },
           child: Column(
             mainAxisSize: MainAxisSize.min,

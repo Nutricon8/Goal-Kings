@@ -48,13 +48,17 @@ class MatchCard extends StatelessWidget {
                       alignment:
                           Alignment.center, // Center time text vertically
                       padding: const EdgeInsets.symmetric(
-                        horizontal: 8.0,
+                        horizontal: 4.0,
                       ), // Adjust padding
                       decoration: BoxDecoration(
                         gradient: LinearGradient(
                           begin: Alignment.centerLeft,
                           end: Alignment.centerRight,
-                          colors: getTimeGradientColors(tip.won),
+                          colors: [
+                            Colors.green.withOpacity(0.2),
+                            //Colors.transparent,
+                            Colors.greenAccent.withOpacity(0.2),
+                          ],
                         ),
                         borderRadius: const BorderRadius.only(
                           topLeft: Radius.circular(
@@ -65,20 +69,35 @@ class MatchCard extends StatelessWidget {
                       ),
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                         children: [
                           Text(
                             tip.time,
                             style: TextStyle(
                               fontWeight: FontWeight.w400,
-                              fontSize: 10.0,
+                              fontSize: 14.0,
                             ),
                           ),
-                          Text(
-                            "@${tip.odd}",
-                            style: TextStyle(
-                              fontWeight: FontWeight.w600,
-                              fontSize: 12.0,
-                              color: ColorScheme.of(context).primary,
+
+                          SizedBox(
+                            width: 60,
+                            height: 35,
+                            child: Card(
+                              margin: EdgeInsets.all(4.0),
+                              clipBehavior: Clip.hardEdge,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(4.0),
+                                side: BorderSide(color: Colors.grey, width: .5),
+                              ),
+                              child: Center(
+                                child: Text(
+                                  "@${tip.odd}",
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w400,
+                                  ),
+                                ),
+                              ),
                             ),
                           ),
                         ],
@@ -167,7 +186,7 @@ class MatchCard extends StatelessWidget {
                             children: [
                               Text(
                                 tip.status == "finished" || isPremium
-                                    ? "💡${tip.pick}"
+                                    ? tip.pick
                                     : "VIEW TIP",
                                 style: TextStyle(
                                   fontSize: 12,

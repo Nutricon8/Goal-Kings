@@ -24,28 +24,36 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
+  final userDataService = UserDataService(); // Get singleton
   final currentUser = FirebaseAuth.instance.currentUser;
 
   if (currentUser != null && currentUser.email != null) {
     final email = currentUser.email!;
 
-    // Check if subscription expired and downgrade
-    await UserDataService().validateAndExpireSubscription(email);
+    // Check and expire subscription if needed
+    await userDataService.validateAndExpireSubscription(email);
 
-    // Fetch latest user data
-    await UserDataService().fetchUserData(email);
+    // Fetch updated user data into the singleton instance
+    await userDataService.fetchUserData(email);
 
-    // Only initialize ads for non-premium users
-    if (!UserDataService().isPremium) {
+    // Only initialize ads if user is not premium
+    if (!userDataService.isPremium) {
       await MobileAds.instance.initialize();
     }
   } else {
-    // User is not logged in — optionally show ads
+    // No user logged in — initialize ads by default
     await MobileAds.instance.initialize();
   }
 
+  // Provide the singleton UserDataService to the widget tree
   runApp(
-    ChangeNotifierProvider(create: (_) => ThemeProvider(), child: MyApp()),
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => ThemeProvider()),
+        ChangeNotifierProvider<UserDataService>.value(value: userDataService),
+      ],
+      child: MyApp(),
+    ),
   );
 
   // Enable verbose logging for debugging (remove in production)
@@ -434,8 +442,13 @@ class MyAppState extends State<MyApp> with WidgetsBindingObserver {
             page = SignUpScreen();
             break;
           case '/main':
-            page = BottomNavScreen(isPremium: UserDataService().isPremium);
+            final userDataService = Provider.of<UserDataService>(
+              MyApp.navigatorKey.currentContext!,
+              listen: false,
+            );
+            page = BottomNavScreen(isPremium: userDataService.isPremium);
             break;
+
           case '/plans':
             page = PlansScreen();
             break;

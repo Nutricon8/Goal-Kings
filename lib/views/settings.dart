@@ -49,108 +49,118 @@ class _SettingsState extends State<Settings> {
     );
   }
 
-  final currentUser = FirebaseAuth.instance.currentUser;
-
   @override
   Widget build(BuildContext context) {
     final themeProvider = Provider.of<ThemeProvider>(context);
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 12.0),
-      child: Column(
-        children: [
-          Card(
-            margin: EdgeInsets.all(4.0),
-            clipBehavior: Clip.hardEdge,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(8.0),
-              side: BorderSide(
-                color: Colors.grey, // Grey border
-                width: .5, // Border width
-              ),
-            ),
-            child: ListTile(
-              contentPadding: EdgeInsets.symmetric(horizontal: 8),
-              title: Text(
-                'Notifications',
-                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
-              ),
-              trailing: AnimatedSwitcher(
-                duration: Duration(milliseconds: 300),
-                transitionBuilder: (Widget child, Animation<double> animation) {
-                  return ScaleTransition(scale: animation, child: child);
-                },
-                child: Switch(
-                  key: ValueKey<bool>(_notificationsEnabled),
-                  value: _notificationsEnabled,
-                  onChanged: (value) => _setNotificationPreference(value),
-                ),
-              ),
-            ),
-          ),
-          Card(
-            margin: EdgeInsets.all(4.0),
-            clipBehavior: Clip.hardEdge,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(8.0),
-              side: BorderSide(
-                color: Colors.grey, // Grey border
-                width: .5, // Border width
-              ),
-            ),
-            child: ListTile(
-              contentPadding: EdgeInsets.symmetric(horizontal: 8),
-              title: Text(
-                'Dark Mode',
-                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
-              ),
-              trailing: AnimatedSwitcher(
-                duration: Duration(milliseconds: 300),
-                transitionBuilder: (Widget child, Animation<double> animation) {
-                  return ScaleTransition(scale: animation, child: child);
-                },
-                child: Switch(
-                  key: ValueKey(themeProvider.isDarkMode),
-                  value: themeProvider.isDarkMode,
-                  onChanged: (value) {
-                    themeProvider.toggleTheme(value);
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        content: Text(
-                          value ? 'Dark Mode Enabled' : 'Light Mode Enabled',
-                        ),
-                        duration: Duration(seconds: 1),
-                        behavior: SnackBarBehavior.floating,
-                      ),
-                    );
-                  },
-                ),
-              ),
-            ),
-          ),
+    return StreamBuilder<User?>(
+      stream: FirebaseAuth.instance.authStateChanges(),
+      builder: (context, snapshot) {
+        final user = snapshot.data;
 
-          SettingsItem(
-            title: 'Privacy Policy',
-            url: privacyUrl,
-            icon: Icon(Icons.privacy_tip),
-          ),
-          SettingsItem(
-            title: 'Terms & conditions',
-            url: termsUrl,
-            icon: Icon(Icons.list_alt_rounded),
-          ),
-          SettingsItem(
-            title: 'Rate Us',
-            url:
-                'https://play.google.com/store/apps/details?id=$globalPackageName',
-            icon: Icon(Icons.stars_rounded),
-          ),
-          SettingsItem(
-            title: 'Contact us',
-            url: contactUrl,
-            icon: Icon(Icons.message_rounded),
-          ),
-          currentUser != null
-              ? Column(
+        return Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12.0),
+          child: Column(
+            children: [
+              Card(
+                margin: EdgeInsets.all(4.0),
+                clipBehavior: Clip.hardEdge,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8.0),
+                  side: BorderSide(
+                    color: Colors.grey, // Grey border
+                    width: .5, // Border width
+                  ),
+                ),
+                child: ListTile(
+                  contentPadding: EdgeInsets.symmetric(horizontal: 8),
+                  title: Text(
+                    'Notifications',
+                    style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
+                  ),
+                  trailing: AnimatedSwitcher(
+                    duration: Duration(milliseconds: 300),
+                    transitionBuilder: (
+                      Widget child,
+                      Animation<double> animation,
+                    ) {
+                      return ScaleTransition(scale: animation, child: child);
+                    },
+                    child: Switch(
+                      key: ValueKey<bool>(_notificationsEnabled),
+                      value: _notificationsEnabled,
+                      onChanged: (value) => _setNotificationPreference(value),
+                    ),
+                  ),
+                ),
+              ),
+              Card(
+                margin: EdgeInsets.all(4.0),
+                clipBehavior: Clip.hardEdge,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8.0),
+                  side: BorderSide(
+                    color: Colors.grey, // Grey border
+                    width: .5, // Border width
+                  ),
+                ),
+                child: ListTile(
+                  contentPadding: EdgeInsets.symmetric(horizontal: 8),
+                  title: Text(
+                    'Dark Mode',
+                    style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
+                  ),
+                  trailing: AnimatedSwitcher(
+                    duration: Duration(milliseconds: 300),
+                    transitionBuilder: (
+                      Widget child,
+                      Animation<double> animation,
+                    ) {
+                      return ScaleTransition(scale: animation, child: child);
+                    },
+                    child: Switch(
+                      key: ValueKey(themeProvider.isDarkMode),
+                      value: themeProvider.isDarkMode,
+                      onChanged: (value) {
+                        themeProvider.toggleTheme(value);
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text(
+                              value
+                                  ? 'Dark Mode Enabled'
+                                  : 'Light Mode Enabled',
+                            ),
+                            duration: Duration(seconds: 1),
+                            behavior: SnackBarBehavior.floating,
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                ),
+              ),
+
+              SettingsItem(
+                title: 'Privacy Policy',
+                url: privacyUrl,
+                icon: Icon(Icons.privacy_tip),
+              ),
+              SettingsItem(
+                title: 'Terms & conditions',
+                url: termsUrl,
+                icon: Icon(Icons.list_alt_rounded),
+              ),
+              SettingsItem(
+                title: 'Rate Us',
+                url:
+                    'https://play.google.com/store/apps/details?id=$globalPackageName',
+                icon: Icon(Icons.stars_rounded),
+              ),
+              SettingsItem(
+                title: 'Contact us',
+                url: contactUrl,
+                icon: Icon(Icons.message_rounded),
+              ),
+              Column(
                 children: [
                   SizedBox(height: 12),
                   FadedDivider(
@@ -172,12 +182,14 @@ class _SettingsState extends State<Settings> {
                     ),
                     child: InkWell(
                       onTap: () async {
-                        await AuthService().signOut();
+                        user != null
+                            ? await AuthService().signOut()
+                            : Navigator.pushNamed(context, "/login");
                       },
                       child: ListTile(
                         contentPadding: EdgeInsets.symmetric(horizontal: 8),
                         title: Text(
-                          "Log out",
+                          user != null ? "Log Out" : "Sign In",
                           style: TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w600,
@@ -185,18 +197,24 @@ class _SettingsState extends State<Settings> {
                         ),
                         trailing: Padding(
                           padding: EdgeInsets.all(8),
-                          child: Icon(Icons.logout_rounded, size: 28),
+                          child: Icon(
+                            user != null
+                                ? Icons.logout_rounded
+                                : Icons.login_rounded,
+                            size: 28,
+                          ),
                         ),
                       ),
                     ),
                   ),
                   SizedBox(height: 12),
                 ],
-              )
-              : SizedBox.shrink(),
-          SocialIcons(),
-        ],
-      ),
+              ),
+              SocialIcons(),
+            ],
+          ),
+        );
+      },
     );
   }
 }

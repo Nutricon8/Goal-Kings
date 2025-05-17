@@ -17,6 +17,7 @@ class SignUpScreen extends StatefulWidget {
 class SignUpScreenState extends State<SignUpScreen> {
   final AuthService _authService = AuthService();
   final _formKey = GlobalKey<FormState>();
+  final TextEditingController usernameController = TextEditingController();
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
   final TextEditingController confirmPasswordController =
@@ -45,14 +46,15 @@ class SignUpScreenState extends State<SignUpScreen> {
   void handleAuth() async {
     if (_formKey.currentState!.validate()) {
       User? user = await _authService.signUp(
-        emailController.text,
-        passwordController.text,
+        usernameController.text.trim(),
+        emailController.text.trim(),
+        passwordController.text.trim(),
       );
       if (user != null) {
         if (widget.toPlans) {
-          Navigator.pushNamed(context, "/plans");
+          Navigator.pushReplacementNamed(context, "/plans");
         } else {
-          Navigator.pushNamed(context, "/main");
+          Navigator.pushReplacementNamed(context, "/main");
         }
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -92,6 +94,22 @@ class SignUpScreenState extends State<SignUpScreen> {
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 30),
+                TextFormField(
+                  controller: usernameController,
+                  decoration: const InputDecoration(
+                    labelText: 'Username:(4 minimum)',
+                  ),
+                  validator: (value) {
+                    if (value == null || value.isEmpty) {
+                      return 'Please enter your username';
+                    }
+                    if (value.length < 4) {
+                      return 'Minimum of 4 characters required!';
+                    }
+                    return null;
+                  },
+                ),
+                const SizedBox(height: 20),
                 TextFormField(
                   controller: emailController,
                   decoration: const InputDecoration(labelText: 'Email address'),

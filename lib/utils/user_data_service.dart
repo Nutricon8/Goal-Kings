@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter/foundation.dart';
 
-class UserDataService {
+class UserDataService extends ChangeNotifier {
   static final UserDataService _instance = UserDataService._internal();
 
   factory UserDataService() => _instance;
@@ -10,9 +11,11 @@ class UserDataService {
   final _firestore = FirebaseFirestore.instance;
 
   String? email;
-  bool isPremium = false;
-  Map<String, dynamic>? subscription; // can be null
+  bool _isPremium = false;
+  Map<String, dynamic>? subscription;
   String? username;
+
+  bool get isPremium => _isPremium;
 
   /// Fetch user data from Firestore
   Future<void> fetchUserData(String emailAddress) async {
@@ -22,9 +25,11 @@ class UserDataService {
     if (doc.exists) {
       final data = doc.data()!;
       email = data['email'];
-      isPremium = data['isPremium'] ?? false;
+      _isPremium = data['isPremium'] ?? false;
       subscription = data['subscription']; // might be null or a map
       username = data['username'];
+
+      notifyListeners();
     }
   }
 
@@ -68,10 +73,10 @@ class UserDataService {
     if (!doc.exists) return;
 
     final data = doc.data()!;
-    final subscription = data['subscription'];
+    final sub = data['subscription'];
 
-    if (subscription != null && subscription['endDate'] != null) {
-      final endDate = DateTime.parse(subscription['endDate']).toUtc();
+    if (sub != null && sub['endDate'] != null) {
+      final endDate = DateTime.parse(sub['endDate']).toUtc();
       final now = DateTime.now().toUtc();
 
       if (now.isAfter(endDate)) {
@@ -80,6 +85,10 @@ class UserDataService {
           'subscription': null,
           'isPremium': false,
         });
+
+        _isPremium = false;
+        subscription = null;
+        notifyListeners(); // notify change
       }
     }
   }
@@ -87,5 +96,8 @@ class UserDataService {
   /// Delete the user document
   Future<void> deleteUser(String emailAddress) async {
     await _firestore.collection('app-users').doc(emailAddress).delete();
+    _isPremium = false;
+    subscription = null;
+    notifyListeners();
   }
 }

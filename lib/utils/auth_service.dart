@@ -6,7 +6,7 @@ class AuthService {
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
 
   // Sign up with Email & Password
-  Future<User?> signUp(String email, String password) async {
+  Future<User?> signUp(String username, String email, String password) async {
     try {
       UserCredential userCredential = await _auth
           .createUserWithEmailAndPassword(email: email, password: password);
@@ -19,7 +19,7 @@ class AuthService {
             'email': userCredential.user!.email,
             'isPremium': false,
             'subscription': null,
-            'username': '',
+            'username': username,
           });
 
       return userCredential.user;

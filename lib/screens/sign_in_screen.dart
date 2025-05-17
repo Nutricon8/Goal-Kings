@@ -41,14 +41,14 @@ class SignInScreenState extends State<SignInScreen> {
   void handleAuth() async {
     if (_formKey.currentState?.validate() ?? false) {
       dynamic user = await _authService.signIn(
-        emailController.text,
-        passwordController.text,
+        emailController.text.trim(),
+        passwordController.text.trim(),
       );
       if (user != null) {
         if (widget.toPlans) {
-          Navigator.pushNamed(context, "/plans");
+          Navigator.pushReplacementNamed(context, "/plans");
         } else {
-          Navigator.pushNamed(context, "/main");
+          Navigator.pushReplacementNamed(context, "/main");
         }
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -61,13 +61,6 @@ class SignInScreenState extends State<SignInScreen> {
       }
     }
   }
-
-  /*void handleGoogleSignIn() async {
-    dynamic user = await _authService.signInWithGoogle();
-    if (user != null) {
-      Navigator.pushNamed(context, "/main");
-    }
-  }*/
 
   @override
   Widget build(BuildContext context) {
@@ -154,30 +147,6 @@ class SignInScreenState extends State<SignInScreen> {
                 ),
                 const SizedBox(height: 20),
                 CustomFilledButton(text: 'Log In', onPressed: handleAuth),
-                /*const SizedBox(height: 20),
-                Row(
-                  children: const [
-                    Expanded(child: Divider()),
-                    Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 8.0),
-                      child: Text('Or with'),
-                    ),
-                    Expanded(child: Divider()),
-                  ],
-                ),
-                const SizedBox(height: 20),
-                SizedBox(
-                  width: double.infinity,
-                  height: 50,
-                  child: SignInButton(
-                    Buttons.google,
-                    onPressed: handleGoogleSignIn,
-                    text: 'Sign in with Google',
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                  ),
-                ),*/
                 const SizedBox(height: 20),
                 Center(
                   child: RichText(
