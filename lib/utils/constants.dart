@@ -9,7 +9,7 @@ const String consumerSecret = "3p2NhatNMO64hzQpqGUs062LTvE=";
 
 //social urls
 const String facebookUrl =
-    'https://www.facebook.com/profile.php?id=61573424817673';
+    'https://www.facebook.com/profile.php?id=699140333272591';
 const String telegramUrl = 'https://t.me/+x-oQc9UDklA4YWY0';
 const String whatsappUrl =
     'https://whatsapp.com/channel/0029VayjRf71t90afonqcy0b';

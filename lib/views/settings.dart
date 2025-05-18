@@ -139,7 +139,7 @@ class _SettingsState extends State<Settings> {
                 ),
               ),
 
-              SettingsItem(
+              /*SettingsItem(
                 title: 'Privacy Policy',
                 url: privacyUrl,
                 icon: Icon(Icons.privacy_tip),
@@ -148,7 +148,7 @@ class _SettingsState extends State<Settings> {
                 title: 'Terms & conditions',
                 url: termsUrl,
                 icon: Icon(Icons.list_alt_rounded),
-              ),
+              ),*/
               SettingsItem(
                 title: 'Rate Us',
                 url:

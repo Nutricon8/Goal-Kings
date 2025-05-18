@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:goalgenius/models/tip.dart';
 import 'package:goalgenius/screens/tip_detail.dart';
 import 'package:goalgenius/utils/theme_provider.dart';
+import 'package:goalgenius/utils/user_data_service.dart';
 import 'package:goalgenius/widgets/faded_divider.dart';
 import 'package:provider/provider.dart';
 
@@ -13,6 +14,10 @@ class MatchCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final themeProvider = Provider.of<ThemeProvider>(context);
+    final userDataService = Provider.of<UserDataService>(
+      context,
+      listen: false,
+    );
     return Card(
       margin: EdgeInsets.all(4), // Remove spacing between cards
       clipBehavior: Clip.hardEdge,
@@ -185,7 +190,8 @@ class MatchCard extends StatelessWidget {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Text(
-                                tip.status == "finished" || isPremium
+                                tip.status == "finished" ||
+                                        userDataService.isPremium
                                     ? tip.pick
                                     : "VIEW TIP",
                                 style: TextStyle(
