@@ -76,7 +76,7 @@ class OnboardingScreenState extends State<OnboardingScreen> {
                   },
                 ),
                 SizedBox(height: 16),
-                CustomOutlinedButton(
+                CustomFilledButton(
                   text: 'Create account',
                   onPressed: () {
                     Navigator.pushNamed(context, "/register");

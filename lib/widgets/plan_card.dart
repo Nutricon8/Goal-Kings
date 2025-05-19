@@ -1,5 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:goalgenius/utils/constants.dart';
 import 'package:paystack_for_flutter/paystack_for_flutter.dart';
 import 'package:paystack_payment/paystack_payment.dart';
 import 'package:goalgenius/utils/payments.dart';
@@ -159,7 +160,7 @@ class PlanCard extends StatelessWidget {
             PaystackFlutter().pay(
               context: context,
               secretKey:
-                  'sk_test_f94cc0c4ef3aca7f7005b324d8ee1d8027c25cc6', // Your Paystack secret key gotten from your Paystack dashboard.
+                  paystackSecretKey, // Your Paystack secret key gotten from your Paystack dashboard.
               amount:
                   charge *
                   100, // The amount to be charged in the smallest currency unit. If amount is 600, multiply by 100(600*100)

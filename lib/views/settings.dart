@@ -1,5 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:goalgenius/screens/add_tip_screen.dart';
 import 'package:goalgenius/utils/auth_service.dart';
 import 'package:goalgenius/utils/constants.dart';
 import 'package:goalgenius/utils/url_manager.dart';
@@ -160,6 +161,62 @@ class _SettingsState extends State<Settings> {
                 url: contactUrl,
                 icon: Icon(Icons.message_rounded),
               ),
+
+              (user?.email == "kkibetkkoir@gmail.com" ||
+                      user?.email == "charleykibet254@gmail.com")
+                  ? Column(
+                    children: [
+                      SizedBox(height: 12),
+                      FadedDivider(
+                        color: Colors.grey,
+                        thickness: 1,
+                        height: 1,
+                        fadeWidth: 40,
+                      ),
+                      SizedBox(height: 12),
+                      Card(
+                        margin: EdgeInsets.all(4.0),
+                        clipBehavior: Clip.hardEdge,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(8.0),
+                          side: BorderSide(
+                            color: Colors.grey, // Grey border
+                            width: .5, // Border width
+                          ),
+                        ),
+                        child: InkWell(
+                          onTap: () async {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => AddTipScreen(),
+                              ),
+                            );
+                          },
+                          child: ListTile(
+                            contentPadding: EdgeInsets.symmetric(horizontal: 8),
+                            title: Text(
+                              "Add Tip",
+                              style: TextStyle(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            trailing: Padding(
+                              padding: EdgeInsets.all(8),
+                              child: Icon(
+                                Icons.arrow_forward_ios_rounded,
+                                size: 28,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                      SizedBox(height: 12),
+                    ],
+                  )
+                  : SizedBox.shrink(),
+
               Column(
                 children: [
                   SizedBox(height: 12),

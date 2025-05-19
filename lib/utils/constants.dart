@@ -6,6 +6,8 @@ const String oneSignalAppID = '0441dbb5-de09-4b9a-9104-27011efb22e1';
 
 const String consumerKey = "nbZBtDnSEt9X+l0cHNDFren+7dTQIJXl";
 const String consumerSecret = "3p2NhatNMO64hzQpqGUs062LTvE=";
+const String paystackSecretKey =
+    "sk_live_8e1ee126786932e409486fef253ad889ccccf812";
 
 //social urls
 const String facebookUrl =

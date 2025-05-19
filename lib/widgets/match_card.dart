@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:goalgenius/models/tip.dart';
 import 'package:goalgenius/screens/tip_detail.dart';
+import 'package:goalgenius/screens/update_tip_screen.dart';
 import 'package:goalgenius/utils/theme_provider.dart';
 import 'package:goalgenius/utils/user_data_service.dart';
 import 'package:goalgenius/widgets/faded_divider.dart';
@@ -84,27 +85,67 @@ class MatchCard extends StatelessWidget {
                             ),
                           ),
 
-                          SizedBox(
-                            width: 60,
-                            height: 35,
-                            child: Card(
-                              margin: EdgeInsets.all(4.0),
-                              clipBehavior: Clip.hardEdge,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(4.0),
-                                side: BorderSide(color: Colors.grey, width: .5),
-                              ),
-                              child: Center(
-                                child: Text(
-                                  "@${tip.odd}",
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w400,
+                          (userDataService.email == "kkibetkkoir@gmail.com" ||
+                                  userDataService.email ==
+                                      "charleykibet254@gmail.com")
+                              ? InkWell(
+                                onTap: () {
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (_) => UpdateTipScreen(tip: tip),
+                                    ),
+                                  );
+                                },
+                                child: SizedBox(
+                                  width: 60,
+                                  height: 35,
+                                  child: Card(
+                                    margin: EdgeInsets.all(4.0),
+                                    clipBehavior: Clip.hardEdge,
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(4.0),
+                                      side: BorderSide(
+                                        color: Colors.grey,
+                                        width: .5,
+                                      ),
+                                    ),
+                                    child: Center(
+                                      child: Text(
+                                        "@${tip.odd}",
+                                        style: TextStyle(
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.w400,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              )
+                              : SizedBox(
+                                width: 60,
+                                height: 35,
+                                child: Card(
+                                  margin: EdgeInsets.all(4.0),
+                                  clipBehavior: Clip.hardEdge,
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(4.0),
+                                    side: BorderSide(
+                                      color: Colors.grey,
+                                      width: .5,
+                                    ),
+                                  ),
+                                  child: Center(
+                                    child: Text(
+                                      "@${tip.odd}",
+                                      style: TextStyle(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w400,
+                                      ),
+                                    ),
                                   ),
                                 ),
                               ),
-                            ),
-                          ),
                         ],
                       ),
                     ),
