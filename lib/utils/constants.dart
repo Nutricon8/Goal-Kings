@@ -2,12 +2,13 @@ const String appOpenId = 'ca-app-pub-9576945242972545/9723276886';
 const String bannerId = 'ca-app-pub-9576945242972545/7387089282';
 const String interstitialId = 'ca-app-pub-9576945242972545/1102550836';
 const String rewardedId = 'ca-app-pub-9576945242972545/1218100903';
+
 const String oneSignalAppID = '0441dbb5-de09-4b9a-9104-27011efb22e1';
 
 const String consumerKey = "nbZBtDnSEt9X+l0cHNDFren+7dTQIJXl";
 const String consumerSecret = "3p2NhatNMO64hzQpqGUs062LTvE=";
 const String paystackSecretKey =
-    "sk_live_8e1ee126786932e409486fef253ad889ccccf812";
+    "sk_live_d994a6b00e9a877804347987452c191709c46d35";
 
 //social urls
 const String facebookUrl =

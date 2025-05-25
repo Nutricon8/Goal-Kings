@@ -42,17 +42,17 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions web = FirebaseOptions(
     apiKey: 'AIzaSyDdzgeQpJyKlalVoQ-q4-msajNdgss6OGU',
-    appId: '1:988342307794:web:7b6093345325be89f4d60b',
+    appId: '1:988342307794:web:3eaf6cae1b5be7abf4d60b',
     messagingSenderId: '988342307794',
     projectId: 'football2024-f741a',
     authDomain: 'football2024-f741a.firebaseapp.com',
     storageBucket: 'football2024-f741a.appspot.com',
-    measurementId: 'G-GKR00LWSND',
+    measurementId: 'G-DPG7Y78RJH',
   );
 
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyAyFiTQQBiUqMj7_Qsm37Vfn26BoLiPFi8',
-    appId: '1:988342307794:android:c688d8cc344dc929f4d60b',
+    appId: '1:988342307794:android:f4b255bee40787c8f4d60b',
     messagingSenderId: '988342307794',
     projectId: 'football2024-f741a',
     storageBucket: 'football2024-f741a.appspot.com',
@@ -60,7 +60,7 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyDoD6fcU4hChrT1iwHfAhIZ4yL6ZkKHaY0',
-    appId: '1:988342307794:ios:ccf397484f27ec13f4d60b',
+    appId: '1:988342307794:ios:f1d33c22d9928ee6f4d60b',
     messagingSenderId: '988342307794',
     projectId: 'football2024-f741a',
     storageBucket: 'football2024-f741a.appspot.com',
@@ -69,7 +69,7 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions macos = FirebaseOptions(
     apiKey: 'AIzaSyDoD6fcU4hChrT1iwHfAhIZ4yL6ZkKHaY0',
-    appId: '1:988342307794:ios:ccf397484f27ec13f4d60b',
+    appId: '1:988342307794:ios:f1d33c22d9928ee6f4d60b',
     messagingSenderId: '988342307794',
     projectId: 'football2024-f741a',
     storageBucket: 'football2024-f741a.appspot.com',
@@ -78,11 +78,11 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions windows = FirebaseOptions(
     apiKey: 'AIzaSyDdzgeQpJyKlalVoQ-q4-msajNdgss6OGU',
-    appId: '1:988342307794:web:3eaf6cae1b5be7abf4d60b',
+    appId: '1:988342307794:web:5ccfbf8aedc2f008f4d60b',
     messagingSenderId: '988342307794',
     projectId: 'football2024-f741a',
     authDomain: 'football2024-f741a.firebaseapp.com',
     storageBucket: 'football2024-f741a.appspot.com',
-    measurementId: 'G-DPG7Y78RJH',
+    measurementId: 'G-859K193TXV',
   );
 }
