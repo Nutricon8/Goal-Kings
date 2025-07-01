@@ -64,7 +64,7 @@ class DefaultFirebaseOptions {
     messagingSenderId: '988342307794',
     projectId: 'football2024-f741a',
     storageBucket: 'football2024-f741a.appspot.com',
-    iosBundleId: 'com.goalgenius',
+    iosBundleId: 'com.goalgenius.app',
   );
 
   static const FirebaseOptions macos = FirebaseOptions(
@@ -73,7 +73,7 @@ class DefaultFirebaseOptions {
     messagingSenderId: '988342307794',
     projectId: 'football2024-f741a',
     storageBucket: 'football2024-f741a.appspot.com',
-    iosBundleId: 'com.goalgenius',
+    iosBundleId: 'com.goalgenius.app',
   );
 
   static const FirebaseOptions windows = FirebaseOptions(
