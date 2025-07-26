@@ -1,5 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:goalgenius/models/tip.dart';
+import 'package:goalkings/models/tip.dart';
 
 class TipService {
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;

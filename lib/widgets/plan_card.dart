@@ -1,12 +1,9 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:goalgenius/utils/constants.dart';
+import 'package:goalkings/utils/constants.dart';
+import 'package:goalkings/utils/user_data_service.dart';
+import 'package:goalkings/widgets/faded_divider.dart';
 import 'package:paystack_for_flutter/paystack_for_flutter.dart';
-import 'package:paystack_payment/paystack_payment.dart';
-import 'package:goalgenius/utils/payments.dart';
-import 'package:goalgenius/utils/user_data_service.dart';
-import 'package:goalgenius/screens/payments_screen.dart';
-import 'package:goalgenius/widgets/faded_divider.dart';
 
 class PlanCard extends StatelessWidget {
   final bool isPopular;
@@ -25,39 +22,14 @@ class PlanCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final currentUser = FirebaseAuth.instance.currentUser;
-    final paystack = PaystackPayment(
-      secretKey: 'sk_test_f94cc0c4ef3aca7f7005b324d8ee1d8027c25cc6',
-    );
-    void showLoadingDialog(BuildContext context) {
-      showDialog(
-        context: context,
-        barrierDismissible: false,
-        builder:
-            (context) => Dialog(
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.all(20),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    CircularProgressIndicator(),
-                    const SizedBox(width: 20),
-                    const Text("Processing..."),
-                  ],
-                ),
-              ),
-            ),
-      );
-    }
 
     void successCallback() async {
       final now = DateTime.now().toUtc();
       late DateTime endDate;
 
       switch (billing) {
+        case "Daily":
+          endDate = now.add(const Duration(days: 1));
         case "Weekly":
           endDate = now.add(const Duration(days: 7));
           break;
@@ -90,49 +62,13 @@ class PlanCard extends StatelessWidget {
           content: Text("You Successfully Subscribed To $billing VIP!"),
           duration: Duration(seconds: 2),
           behavior: SnackBarBehavior.floating,
-          backgroundColor: Colors.green,
+          backgroundColor: Colors.purple,
         ),
       );
 
       // Wait for 2 seconds before navigating back
       await Future.delayed(Duration(seconds: 2));
       Navigator.pop(context);
-    }
-
-    void makePesapalPayment() async {
-      showLoadingDialog(context); // Show loader
-
-      final token = await requestPesapalToken();
-      if (token == null) return;
-
-      final ipnId = await registerIpn(token, "https://goalgenius.onrender.com");
-      if (ipnId == null) return;
-
-      final order = await submitOrder(
-        bearerToken: token,
-        ipnId: ipnId,
-        amount: charge.toStringAsFixed(2),
-        currency: "KES",
-        countryCode: "KE",
-        callbackUrl: "https://goalgenius.onrender.com",
-        description: "$billing Plan",
-      );
-
-      Navigator.pop(context); // Close loader
-
-      if (order != null) {
-        Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder:
-                (_) => PaymentsScreen(
-                  iframeUrl: order.redirectUrl, // The iframe URL
-                  orderTrackingId: order.orderTrackingId, // Order tracking ID
-                  onPaymentCompleted: (status) => successCallback(),
-                ),
-          ),
-        );
-      }
     }
 
     return Card(
@@ -164,21 +100,9 @@ class PlanCard extends StatelessWidget {
               amount:
                   charge *
                   100, // The amount to be charged in the smallest currency unit. If amount is 600, multiply by 100(600*100)
-              email:
-                  currentUser?.email ??
-                  'customeremail@gmail.com', // The customer's email address.
-              //firstName: 'Victor', // Customer's first name
-              //lastName: 'Ebuka', // Customer's last name
+              email: currentUser?.email ?? 'customeremail@gmail.com',
               callbackUrl:
-                  'https://goalgenius.onrender.com', // The URL to which Paystack will redirect the user after the transaction.
-              showProgressBar:
-                  true, // If true, it shows progress bar to inform user an action is in progress when getting checkout link from Paystack.
-              paymentOptions: [
-                PaymentOption.card,
-                PaymentOption.bankTransfer,
-                PaymentOption.mobileMoney,
-              ],
-              currency: Currency.KES,
+                  callbackUrl, // The URL to which Paystack will redirect the user after the transaction.
               metaData: {
                 "product_name": "$billing plan",
                 "product_quantity": 1,
@@ -198,23 +122,6 @@ class PlanCard extends StatelessWidget {
                 );
               }, // A callback function to be called when the payment is canceled.
             );
-            /*paystack.pay(
-              context: context,
-              email: currentUser?.email ?? 'customeremail@gmail.com',
-              amount: charge,
-              currency: 'KES',
-              onSuccess: (response) => successCallback(),
-              onError: (response) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text('Error: ${response.message}')),
-                );
-              },
-              onCancel: (response) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text('Cancelled: ${response.message}')),
-                );
-              },
-            );*/
           },
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -242,7 +149,7 @@ class PlanCard extends StatelessWidget {
                           end: Alignment.centerRight,
                           colors: [
                             Colors.transparent,
-                            Colors.green.withOpacity(0.2),
+                            Colors.purple.withOpacity(0.2),
                           ],
                         ),
                         border: Border.all(color: Colors.grey, width: 0.5),
@@ -288,14 +195,6 @@ class PlanCard extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.center,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        /*Text(
-                          "First day is free",
-                          overflow: TextOverflow.ellipsis, // Prevents overflow
-                          style: const TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w400,
-                          ),
-                        ),*/
                         SizedBox(height: 12),
                         Text(
                           text,
@@ -315,7 +214,7 @@ class PlanCard extends StatelessWidget {
                               begin: Alignment.centerLeft,
                               end: Alignment.centerRight,
                               colors: [
-                                Colors.green.withOpacity(0.2),
+                                Colors.purple.withOpacity(0.2),
                                 Colors.purpleAccent.withOpacity(0.2),
                               ],
                             ),

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:goalgenius/models/tip.dart';
-import 'package:goalgenius/screens/tip_detail.dart';
-import 'package:goalgenius/utils/tip_service.dart';
-import 'package:goalgenius/widgets/custom_filled_button.dart';
+import 'package:goalkings/models/tip.dart';
+import 'package:goalkings/screens/tip_detail.dart';
+import 'package:goalkings/utils/tip_service.dart';
+import 'package:goalkings/widgets/custom_filled_button.dart';
 import 'package:intl/intl.dart';
 
 class UpdateTipScreen extends StatefulWidget {
@@ -131,7 +131,7 @@ class _UpdateTipScreenState extends State<UpdateTipScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text("Tip updated successfully"),
-            backgroundColor: Colors.green,
+            backgroundColor: Colors.purple,
           ),
         );
 

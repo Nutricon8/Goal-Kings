@@ -1,9 +1,9 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:goalgenius/ads/rewarded.dart';
-import 'package:goalgenius/utils/user_data_service.dart';
-import 'package:goalgenius/widgets/custom_outlined_button.dart';
-import 'package:goalgenius/widgets/faded_divider.dart';
+import 'package:goalkings/ads/rewarded.dart';
+import 'package:goalkings/utils/user_data_service.dart';
+import 'package:goalkings/widgets/custom_outlined_button.dart';
+import 'package:goalkings/widgets/faded_divider.dart';
 
 class AlternativePlans extends StatefulWidget {
   const AlternativePlans({super.key});

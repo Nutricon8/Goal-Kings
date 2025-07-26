@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:goalgenius/models/tip.dart';
-import 'package:goalgenius/screens/ticket_screen.dart';
-import 'package:goalgenius/utils/theme_provider.dart';
-import 'package:goalgenius/widgets/faded_divider.dart';
+import 'package:goalkings/models/tip.dart';
+import 'package:goalkings/screens/ticket_screen.dart';
+import 'package:goalkings/utils/theme_provider.dart';
+import 'package:goalkings/widgets/faded_divider.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
@@ -192,7 +192,7 @@ List<Color> getGradientColors(bool isPast, bool isWon, bool isDarkMode) {
     if (isWon) {
       return [
         isDarkMode ? Colors.transparent : Colors.white.withOpacity(0.2),
-        Colors.green.withOpacity(0.4),
+        Colors.purple.withOpacity(0.4),
       ];
     } else {
       return [

@@ -1,9 +1,9 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
-import 'package:goalgenius/ads/interstitial.dart';
-import 'package:goalgenius/models/tip.dart';
-import 'package:goalgenius/widgets/DateScrollWidget.dart';
-import 'package:goalgenius/widgets/ticket_card.dart';
+import 'package:goalkings/ads/interstitial.dart';
+import 'package:goalkings/models/tip.dart';
+import 'package:goalkings/widgets/DateScrollWidget.dart';
+import 'package:goalkings/widgets/ticket_card.dart';
 import 'package:intl/intl.dart';
 
 class Tickets extends StatefulWidget {

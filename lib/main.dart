@@ -1,17 +1,17 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
-import 'package:goalgenius/firebase_options.dart';
-import 'package:goalgenius/screens/alternative_plans.dart';
-import 'package:goalgenius/screens/bottom_nav.dart';
-import 'package:goalgenius/screens/onboarding_screen.dart';
-import 'package:goalgenius/screens/plans_screen.dart';
-import 'package:goalgenius/screens/sign_in_screen.dart';
-import 'package:goalgenius/screens/sign_up_screen.dart';
-import 'package:goalgenius/utils/colors.dart';
-import 'package:goalgenius/utils/constants.dart';
-import 'package:goalgenius/utils/theme_provider.dart';
-import 'package:goalgenius/utils/user_data_service.dart';
+import 'package:goalkings/firebase_options.dart';
+import 'package:goalkings/screens/alternative_plans.dart';
+import 'package:goalkings/screens/bottom_nav.dart';
+import 'package:goalkings/screens/onboarding_screen.dart';
+import 'package:goalkings/screens/plans_screen.dart';
+import 'package:goalkings/screens/sign_in_screen.dart';
+import 'package:goalkings/screens/sign_up_screen.dart';
+import 'package:goalkings/utils/colors.dart';
+import 'package:goalkings/utils/constants.dart';
+import 'package:goalkings/utils/theme_provider.dart';
+import 'package:goalkings/utils/user_data_service.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:onesignal_flutter/onesignal_flutter.dart';
 import 'package:provider/provider.dart';
@@ -85,7 +85,7 @@ class MyAppState extends State<MyApp> with WidgetsBindingObserver {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Goal Genius',
+      title: 'Goal Kings',
       themeMode:
           Provider.of<ThemeProvider>(context).isDarkMode
               ? ThemeMode.dark

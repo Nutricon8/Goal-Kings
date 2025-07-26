@@ -1,10 +1,10 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:goalgenius/screens/sign_in_screen.dart';
-import 'package:goalgenius/utils/auth_service.dart';
-import 'package:goalgenius/utils/colors.dart';
-import 'package:goalgenius/widgets/custom_filled_button.dart';
+import 'package:goalkings/screens/sign_in_screen.dart';
+import 'package:goalkings/utils/auth_service.dart';
+import 'package:goalkings/utils/colors.dart';
+import 'package:goalkings/widgets/custom_filled_button.dart';
 
 class SignUpScreen extends StatefulWidget {
   final bool toPlans;
@@ -195,7 +195,7 @@ class SignUpScreenState extends State<SignUpScreen> {
                       children: [
                         TextSpan(
                           text: 'Log in',
-                          style: TextStyle(color: greenColor),
+                          style: TextStyle(color: purpleColor),
                           recognizer:
                               TapGestureRecognizer()
                                 ..onTap = () {

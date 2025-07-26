@@ -1,7 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:goalgenius/screens/sign_in_screen.dart';
+import 'package:goalkings/screens/sign_in_screen.dart';
 
 void conditionalNavigation(BuildContext context) async {
   final currentUser = FirebaseAuth.instance.currentUser;

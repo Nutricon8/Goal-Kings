@@ -89,13 +89,13 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "com.goalgenius.app" "\0"
-            VALUE "FileDescription", "goalgenius" "\0"
+            VALUE "CompanyName", "com.goalkings.app" "\0"
+            VALUE "FileDescription", "goalkings" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "goalgenius" "\0"
-            VALUE "LegalCopyright", "Copyright (C) 2025 com.goalgenius.app. All rights reserved." "\0"
-            VALUE "OriginalFilename", "goalgenius.exe" "\0"
-            VALUE "ProductName", "goalgenius" "\0"
+            VALUE "InternalName", "goalkings" "\0"
+            VALUE "LegalCopyright", "Copyright (C) 2025 com.goalkings.app. All rights reserved." "\0"
+            VALUE "OriginalFilename", "goalkings.exe" "\0"
+            VALUE "ProductName", "goalkings" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

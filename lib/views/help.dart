@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:goalgenius/utils/constants.dart';
-import 'package:goalgenius/widgets/social_icons.dart';
+import 'package:goalkings/utils/constants.dart';
+import 'package:goalkings/widgets/social_icons.dart';
 
 class Help extends StatefulWidget {
   const Help({super.key});

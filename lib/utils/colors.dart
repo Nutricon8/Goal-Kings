@@ -2,7 +2,7 @@
 import 'package:flutter/material.dart';
 
 // Define color constants
-const Color greenColor = Color(0xFF46A56C);
+const Color purpleColor = Color(0xFF46A56C);
 
 // Light Theme Colors
 const Color kLightBackground = Color(0xFFFFFFFF);

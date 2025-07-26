@@ -2,13 +2,13 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:goalgenius/ads/app_open.dart';
-import 'package:goalgenius/ads/banner.dart';
-import 'package:goalgenius/views/help.dart';
-import 'package:goalgenius/views/settings.dart';
-import 'package:goalgenius/views/tickets.dart';
-import 'package:goalgenius/views/tips.dart';
-import 'package:goalgenius/views/vip.dart';
+import 'package:goalkings/ads/app_open.dart';
+import 'package:goalkings/ads/banner.dart';
+import 'package:goalkings/views/help.dart';
+import 'package:goalkings/views/settings.dart';
+import 'package:goalkings/views/tickets.dart';
+import 'package:goalkings/views/tips.dart';
+import 'package:goalkings/views/vip.dart';
 
 class BottomNavScreen extends StatefulWidget {
   final bool isPremium;

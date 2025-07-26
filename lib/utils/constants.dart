@@ -5,25 +5,24 @@ const String rewardedId = 'ca-app-pub-9576945242972545/1218100903';
 
 const String oneSignalAppID = '0441dbb5-de09-4b9a-9104-27011efb22e1';
 
-const String consumerKey = "nbZBtDnSEt9X+l0cHNDFren+7dTQIJXl";
-const String consumerSecret = "3p2NhatNMO64hzQpqGUs062LTvE=";
 const String paystackSecretKey =
     "sk_live_d994a6b00e9a877804347987452c191709c46d35";
+const String callbackUrl = 'https://goalkings.onrender.com';
 
 //social urls
 const String facebookUrl =
-    'https://www.facebook.com/profile.php?id=699140333272591';
-const String telegramUrl = 'https://t.me/+x-oQc9UDklA4YWY0';
+    'https://www.facebook.com/share/1B3eQ7APwr/?mibextid=qi2Omg';
+const String telegramUrl = 'https://t.me/goalkingss';
 const String whatsappUrl =
-    'https://whatsapp.com/channel/0029VayjRf71t90afonqcy0b';
-const String xtwitterUrl = 'https://x.com/goalgeniusvip';
-const String instagramUrl = 'https://instagram.com/goalgenius.vip';
+    'https://whatsapp.com/channel/0029VbBX9wmKrWQwPMf4Q00m';
+const String xtwitterUrl = 'https://x.com/goalkingsvip';
+const String instagramUrl = 'https://instagram.com/goalkings.vip';
 
 const String privacyUrl = '';
-const String termsUrl = 'https://goalgenius.onrender.com/about';
+const String termsUrl = 'https://goalkings.onrender.com/about';
 
-const String contactUrl = 'https://goalgenius.onrender.com/contact';
-const String reportUrl = 'https://goalgenius.onrender.com/contact';
+const String contactUrl = 'https://goalkings.onrender.com/contact';
+const String reportUrl = 'https://goalkings.onrender.com/contact';
 
 //faqs
 final List<Map<String, String>> faqs = [

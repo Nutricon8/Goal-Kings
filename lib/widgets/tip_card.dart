@@ -1,16 +1,18 @@
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
-import 'package:goalgenius/models/tip.dart';
-import 'package:goalgenius/screens/tip_detail.dart';
-import 'package:goalgenius/screens/update_tip_screen.dart';
-import 'package:goalgenius/utils/theme_provider.dart';
-import 'package:goalgenius/utils/user_data_service.dart';
-import 'package:goalgenius/widgets/faded_divider.dart';
+import 'package:goalkings/models/tip.dart';
+import 'package:goalkings/screens/tip_detail.dart';
+import 'package:goalkings/screens/update_tip_screen.dart';
+import 'package:goalkings/utils/theme_provider.dart';
+import 'package:goalkings/utils/user_data_service.dart';
+import 'package:goalkings/widgets/faded_divider.dart';
 import 'package:provider/provider.dart';
 
-class MatchCard extends StatelessWidget {
+class TipCard extends StatelessWidget {
   final Tip tip;
   final bool isPremium;
-  const MatchCard({required this.tip, required this.isPremium, super.key});
+  const TipCard({required this.tip, required this.isPremium, super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -60,12 +62,9 @@ class MatchCard extends StatelessWidget {
                         gradient: LinearGradient(
                           begin: Alignment.centerLeft,
                           end: Alignment.centerRight,
-                          colors: [
-                            Colors.green.withOpacity(0.2),
-                            //Colors.transparent,
-                            Colors.greenAccent.withOpacity(0.2),
-                          ],
+                          colors: getTimeGradientColors(tip.won),
                         ),
+
                         borderRadius: const BorderRadius.only(
                           topLeft: Radius.circular(
                             4,
@@ -136,13 +135,29 @@ class MatchCard extends StatelessWidget {
                                     ),
                                   ),
                                   child: Center(
-                                    child: Text(
-                                      "@${tip.odd}",
-                                      style: TextStyle(
-                                        fontSize: 12,
-                                        fontWeight: FontWeight.w400,
-                                      ),
-                                    ),
+                                    child:
+                                        (tip.status == "finished" ||
+                                                userDataService.isPremium)
+                                            ? Text(
+                                              "@${tip.odd}",
+                                              style: TextStyle(
+                                                fontSize: 12,
+                                                fontWeight: FontWeight.w400,
+                                              ),
+                                            )
+                                            : ImageFiltered(
+                                              imageFilter: ImageFilter.blur(
+                                                sigmaX: 5,
+                                                sigmaY: 5,
+                                              ),
+                                              child: Text(
+                                                "@${tip.odd}",
+                                                style: TextStyle(
+                                                  fontSize: 12,
+                                                  fontWeight: FontWeight.w400,
+                                                ),
+                                              ),
+                                            ),
                                   ),
                                 ),
                               ),
@@ -150,7 +165,6 @@ class MatchCard extends StatelessWidget {
                       ),
                     ),
                     SizedBox(width: 8), // Spacing
-
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -217,7 +231,7 @@ class MatchCard extends StatelessWidget {
 
                     SizedBox(width: 12),
                     SizedBox(
-                      width: tip.status == "finished" || isPremium ? 80 : 100,
+                      width: 90,
                       height: 35,
                       child: Card(
                         margin: EdgeInsets.all(4.0),
@@ -228,7 +242,7 @@ class MatchCard extends StatelessWidget {
                         ),
                         child: Center(
                           child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
+                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                             children: [
                               Text(
                                 tip.status == "finished" ||
@@ -279,13 +293,17 @@ List<Color> getGradientColors(String wonStatus, bool isDarkMode) {
       return [
         Colors.green.withOpacity(0.2),
         isDarkMode ? Colors.transparent : Colors.white.withOpacity(0.2),
-        Colors.purpleAccent.withOpacity(0.2),
+        Colors.greenAccent.withOpacity(
+          0.2,
+        ), //Colors.purpleAccent.withOpacity(0.2),
       ];
     case "lost":
       return [
         Colors.red.withOpacity(0.2),
         isDarkMode ? Colors.transparent : Colors.white.withOpacity(0.2),
-        Colors.purpleAccent.withOpacity(0.2),
+        Colors.redAccent.withOpacity(
+          0.2,
+        ), // Colors.purpleAccent.withOpacity(0.2),
       ];
     case "pending":
     default:
@@ -309,14 +327,14 @@ List<Color> getTimeGradientColors(String wonStatus) {
       return [
         Colors.red.withOpacity(0.2),
         //Colors.transparent,
-        Colors.greenAccent.withOpacity(0.2),
+        Colors.redAccent.withOpacity(0.2),
       ];
     case "pending":
     default:
       return [
         Colors.blueAccent.withOpacity(0.2),
         //Colors.transparent,
-        Colors.greenAccent.withOpacity(0.2),
+        Colors.green.withOpacity(0.2),
       ];
   }
 }

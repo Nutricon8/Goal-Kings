@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:goalgenius/utils/constants.dart';
+import 'package:goalkings/utils/constants.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 class BannerAdWidget extends StatefulWidget {

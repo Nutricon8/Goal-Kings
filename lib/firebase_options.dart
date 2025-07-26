@@ -52,7 +52,7 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyAyFiTQQBiUqMj7_Qsm37Vfn26BoLiPFi8',
-    appId: '1:988342307794:android:f4b255bee40787c8f4d60b',
+    appId: '1:988342307794:android:798d3a6f23f16d46f4d60b',
     messagingSenderId: '988342307794',
     projectId: 'football2024-f741a',
     storageBucket: 'football2024-f741a.appspot.com',
@@ -60,29 +60,30 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyDoD6fcU4hChrT1iwHfAhIZ4yL6ZkKHaY0',
-    appId: '1:988342307794:ios:f1d33c22d9928ee6f4d60b',
+    appId: '1:988342307794:ios:81b9536588556f44f4d60b',
     messagingSenderId: '988342307794',
     projectId: 'football2024-f741a',
     storageBucket: 'football2024-f741a.appspot.com',
-    iosBundleId: 'com.goalgenius.app',
+    iosBundleId: 'com.goalkings.app',
   );
 
   static const FirebaseOptions macos = FirebaseOptions(
     apiKey: 'AIzaSyDoD6fcU4hChrT1iwHfAhIZ4yL6ZkKHaY0',
-    appId: '1:988342307794:ios:f1d33c22d9928ee6f4d60b',
+    appId: '1:988342307794:ios:81b9536588556f44f4d60b',
     messagingSenderId: '988342307794',
     projectId: 'football2024-f741a',
     storageBucket: 'football2024-f741a.appspot.com',
-    iosBundleId: 'com.goalgenius.app',
+    iosBundleId: 'com.goalkings.app',
   );
 
   static const FirebaseOptions windows = FirebaseOptions(
     apiKey: 'AIzaSyDdzgeQpJyKlalVoQ-q4-msajNdgss6OGU',
-    appId: '1:988342307794:web:5ccfbf8aedc2f008f4d60b',
+    appId: '1:988342307794:web:1e68791b64c2e482f4d60b',
     messagingSenderId: '988342307794',
     projectId: 'football2024-f741a',
     authDomain: 'football2024-f741a.firebaseapp.com',
     storageBucket: 'football2024-f741a.appspot.com',
-    measurementId: 'G-859K193TXV',
+    measurementId: 'G-32EFXQY5WE',
   );
+
 }

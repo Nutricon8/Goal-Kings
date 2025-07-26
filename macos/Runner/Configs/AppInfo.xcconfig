@@ -5,10 +5,10 @@
 // 'flutter create' template.
 
 // The application's name. By default this is also the title of the Flutter window.
-PRODUCT_NAME = Goal Genius
+PRODUCT_NAME = Goal Kings
 
 // The application's bundle identifier
-PRODUCT_BUNDLE_IDENTIFIER = com.goalgenius.app
+PRODUCT_BUNDLE_IDENTIFIER = com.goalkings.app
 
 // The copyright displayed in application information
-PRODUCT_COPYRIGHT = Copyright © 2025 com.goalgenius.app. All rights reserved.
+PRODUCT_COPYRIGHT = Copyright © 2025 com.goalkings.app. All rights reserved.

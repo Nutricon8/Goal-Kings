@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:goalgenius/widgets/plan_card.dart';
+import 'package:goalkings/widgets/plan_card.dart';
 
 class PlansScreen extends StatelessWidget {
   const PlansScreen({super.key});
@@ -14,7 +14,7 @@ class PlansScreen extends StatelessWidget {
             Navigator.pop(context);
           },
         ),
-        title: const Text('Plans'),
+        title: const Text('Subscription Plans'),
         centerTitle: true,
       ),
       body: Padding(
@@ -25,14 +25,19 @@ class PlansScreen extends StatelessWidget {
           children: [
             SizedBox(height: 8),
             PlanCard(
+              charge: 480.00,
+              billing: "Dailyly",
+              text: "VIP Membership For 24 Hours",
+            ),
+            PlanCard(
               charge: 1296.00,
               billing: "Weekly",
+              isPopular: true,
               text: "VIP Membership For 7 Days",
             ),
             PlanCard(
-              charge: 4816.00,
+              charge: 4516.00,
               billing: "Monthly",
-              isPopular: true,
               text: "VIP Membership For 30 Days",
             ),
             //PlanCard(charge: 86000.00, billing: "Yearly"),

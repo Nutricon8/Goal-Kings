@@ -1,7 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:goalgenius/widgets/custom_filled_button.dart';
-import 'package:goalgenius/widgets/custom_outlined_button.dart';
+import 'package:goalkings/widgets/custom_filled_button.dart';
+import 'package:goalkings/widgets/custom_outlined_button.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class OnboardingScreen extends StatefulWidget {
@@ -53,7 +53,7 @@ class OnboardingScreenState extends State<OnboardingScreen> {
               spacing: 16,
               children: const [
                 Text(
-                  'Welcome to Goal Genius',
+                  'Welcome to Goal Kings',
                   style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700),
                   textAlign: TextAlign.center,
                 ),

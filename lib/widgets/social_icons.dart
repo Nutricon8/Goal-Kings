@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:goalgenius/utils/constants.dart';
-import 'package:goalgenius/utils/url_manager.dart';
+import 'package:goalkings/utils/constants.dart';
+import 'package:goalkings/utils/url_manager.dart';
 
 import '../utils/colors.dart';
 

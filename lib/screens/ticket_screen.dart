@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:goalgenius/ads/banner.dart';
-import 'package:goalgenius/ads/rewarded.dart';
-import 'package:goalgenius/models/tip.dart';
-import 'package:goalgenius/utils/navigation_util.dart';
-import 'package:goalgenius/widgets/custom_filled_button.dart';
-import 'package:goalgenius/widgets/custom_outlined_button.dart';
-import 'package:goalgenius/widgets/faded_divider.dart';
-import 'package:goalgenius/widgets/match_card.dart';
-import 'package:goalgenius/widgets/social_icons.dart';
+import 'package:goalkings/ads/banner.dart';
+import 'package:goalkings/ads/rewarded.dart';
+import 'package:goalkings/models/tip.dart';
+import 'package:goalkings/utils/navigation_util.dart';
+import 'package:goalkings/widgets/custom_filled_button.dart';
+import 'package:goalkings/widgets/custom_outlined_button.dart';
+import 'package:goalkings/widgets/faded_divider.dart';
+import 'package:goalkings/widgets/social_icons.dart';
+import 'package:goalkings/widgets/tip_card.dart';
 import 'package:intl/intl.dart';
 
 class TicketScreen extends StatefulWidget {
@@ -279,7 +279,7 @@ class _TicketScreenState extends State<TicketScreen> {
                                 ),
                               ),
                               ...tipsOfType.map(
-                                (tip) => MatchCard(
+                                (tip) => TipCard(
                                   tip: tip,
                                   isPremium: widget.userPremium,
                                 ),

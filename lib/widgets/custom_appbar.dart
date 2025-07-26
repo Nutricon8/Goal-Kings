@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:goalgenius/models/tip.dart';
-import 'package:goalgenius/widgets/custom_image.dart';
+import 'package:goalkings/models/tip.dart';
+import 'package:goalkings/widgets/custom_image.dart';
 import 'package:intl/intl.dart';
 
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {

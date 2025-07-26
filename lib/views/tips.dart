@@ -1,9 +1,9 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
-import 'package:goalgenius/ads/interstitial.dart';
-import 'package:goalgenius/models/tip.dart';
-import 'package:goalgenius/widgets/DateScrollWidget.dart';
-import 'package:goalgenius/widgets/match_card.dart';
+import 'package:goalkings/ads/interstitial.dart';
+import 'package:goalkings/models/tip.dart';
+import 'package:goalkings/widgets/DateScrollWidget.dart';
+import 'package:goalkings/widgets/tip_card.dart';
 import 'package:intl/intl.dart';
 
 class Tips extends StatefulWidget {
@@ -110,7 +110,7 @@ class _TipsState extends State<Tips> {
                               ),
                             ),
                             ...tipsOfType.map(
-                              (tip) => MatchCard(
+                              (tip) => TipCard(
                                 tip: tip,
                                 isPremium: widget.isPremium,
                               ),

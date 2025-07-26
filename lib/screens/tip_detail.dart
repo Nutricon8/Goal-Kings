@@ -2,16 +2,16 @@ import 'dart:ui';
 
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:goalgenius/ads/banner.dart';
-import 'package:goalgenius/ads/rewarded.dart';
-import 'package:goalgenius/models/tip.dart';
-import 'package:goalgenius/utils/navigation_util.dart';
-import 'package:goalgenius/utils/user_data_service.dart';
-import 'package:goalgenius/widgets/custom_appbar.dart';
-import 'package:goalgenius/widgets/custom_filled_button.dart';
-import 'package:goalgenius/widgets/custom_outlined_button.dart';
-import 'package:goalgenius/widgets/faded_divider.dart';
-import 'package:goalgenius/widgets/social_icons.dart';
+import 'package:goalkings/ads/banner.dart';
+import 'package:goalkings/ads/rewarded.dart';
+import 'package:goalkings/models/tip.dart';
+import 'package:goalkings/utils/navigation_util.dart';
+import 'package:goalkings/utils/user_data_service.dart';
+import 'package:goalkings/widgets/custom_appbar.dart';
+import 'package:goalkings/widgets/custom_filled_button.dart';
+import 'package:goalkings/widgets/custom_outlined_button.dart';
+import 'package:goalkings/widgets/faded_divider.dart';
+import 'package:goalkings/widgets/social_icons.dart';
 
 class TipDetail extends StatefulWidget {
   final Tip tip;
@@ -99,28 +99,13 @@ class _TipDetailState extends State<TipDetail> {
                               child: Padding(
                                 padding: EdgeInsets.symmetric(vertical: 6),
                                 child: Center(
-                                  child:
-                                      !canView
-                                          ? ImageFiltered(
-                                            imageFilter: ImageFilter.blur(
-                                              sigmaX: 5,
-                                              sigmaY: 5,
-                                            ),
-                                            child: Text(
-                                              widget.tip.pick,
-                                              style: TextStyle(
-                                                fontSize: 12,
-                                                fontWeight: FontWeight.w400,
-                                              ),
-                                            ),
-                                          )
-                                          : Text(
-                                            widget.tip.pick,
-                                            style: TextStyle(
-                                              fontSize: 12,
-                                              fontWeight: FontWeight.w400,
-                                            ),
-                                          ),
+                                  child: Text(
+                                    !canView ? "HIDDEN" : widget.tip.pick,
+                                    style: TextStyle(
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w400,
+                                    ),
+                                  ),
                                 ),
                               ),
                             ),
@@ -153,7 +138,7 @@ class _TipDetailState extends State<TipDetail> {
                               padding: EdgeInsets.symmetric(vertical: 6),
                               child: Center(
                                 child: Text(
-                                  widget.tip.odd,
+                                  !canView ? "GET VIP" : widget.tip.odd,
                                   style: TextStyle(
                                     fontSize: 12,
                                     fontWeight: FontWeight.w400,

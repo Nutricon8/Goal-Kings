@@ -1,4 +1,4 @@
-package com.goalgenius.app
+package com.goalkings.app
 
 import io.flutter.embedding.android.FlutterActivity
 
